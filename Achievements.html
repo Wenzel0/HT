@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>Hunted Threshold - Achievements</title>
+<link rel="stylesheet" href="shell.css"><script src="gamedata.js"></script><script src="shell.js"></script><script src="snd.js"></script><script src="achievements.js"></script>
+<style>
+.ap{position:absolute;inset:0;background:#030304;font-family:Georgia,serif;overflow:hidden}
+.ap::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(110,0,0,.28),transparent 60%),radial-gradient(ellipse at 50% 120%,rgba(120,0,0,.5),transparent 55%)}
+.ap::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.3) 0 1px,transparent 1px 3px)}
+h1{position:absolute;left:6%;top:26px;margin:0;font-weight:400;letter-spacing:.35em;font-size:38px;color:#d9d2c0;text-shadow:0 0 12px rgba(200,40,40,.5);z-index:2}
+.top{position:absolute;right:6%;top:24px;text-align:right;z-index:2;font:14px "Courier New",monospace;color:#9a948a;letter-spacing:.12em}
+.st{font-size:34px;letter-spacing:.2em;color:#4a3a1a}.st .on{color:#e6b422;text-shadow:0 0 14px #c9a227}
+.grid{position:absolute;left:6%;right:6%;top:110px;bottom:76px;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;align-content:start;z-index:2;padding:4px 10px 10px 4px}
+.grid::-webkit-scrollbar{width:8px}.grid::-webkit-scrollbar-thumb{background:#522}
+.card{position:relative;padding:12px 14px;background:linear-gradient(120deg,#0a0505,#120808);border:1px solid #2a1212;border-left:4px solid var(--c);box-shadow:inset 0 0 30px rgba(0,0,0,.8)}
+.card.got{box-shadow:inset 0 0 30px rgba(0,0,0,.8),0 0 16px color-mix(in srgb,var(--c) 45%,transparent);animation:gl 4s infinite alternate}
+.card.lock{filter:grayscale(1) brightness(.55)}
+.card .n{font:700 17px Georgia,serif;color:var(--c);letter-spacing:.05em}.card.lock .n{color:#777}
+.card .d{font:italic 13px Georgia,serif;color:#a49e91;margin-top:3px}.card .h{font:11px "Courier New",monospace;color:#6d675c;margin-top:7px;line-height:1.35}
+.card.got::after{content:"";position:absolute;right:10px;top:8px;width:26px;height:11px;border-radius:50%;background:radial-gradient(circle,#000 0 30%,#d8d0bc 32%);border:1px solid #400;animation:blink 5s infinite}
+.card.lock::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(0,0,0,.35) 0 6px,transparent 6px 12px)}
+@keyframes gl{to{box-shadow:inset 0 0 30px rgba(0,0,0,.8),0 0 28px color-mix(in srgb,var(--c) 70%,transparent)}}@keyframes blink{0%,45%,52%,100%{transform:scaleY(1)}48%{transform:scaleY(.05)}}
+.bar{position:absolute;left:6%;right:6%;bottom:20px;display:flex;gap:14px;z-index:3}
+.btn{font:19px "Courier New",monospace;letter-spacing:.12em;color:#e8e2d0;background:none;border:2px solid #555;padding:7px 24px;cursor:pointer}.btn:hover{border-color:#c00;box-shadow:0 0 12px #a00;color:#fff}.btn.sp{margin-left:auto;font-size:14px;padding:7px 14px;color:#a77}
+.fi{position:absolute;inset:0;background:#000;animation:fi .8s forwards;z-index:30;pointer-events:none}@keyframes fi{to{opacity:0}}
+</style></head>
+<body><div class="stage full" id="stage"><div class="ap">
+<h1>ACHIEVEMENTS</h1><div class="top"><div class="st" id="st"></div><div id="cnt"></div><div id="hint" style="font-size:11px;margin-top:4px"></div></div>
+<div class="grid" id="grid"></div>
+<div class="bar"><button class="btn" id="back">BACK</button><button class="btn sp" id="reset">FORGET EVERYTHING</button></div>
+<div class="fi"></div></div></div>
+<script>
+const $ = id => document.getElementById(id), E = HTAch.esc;
+function draw() {
+  const s = HTAch.get(), n = HTAch.count(), t = HTAch.ACH.length, st = HTAch.stars();
+  $('st').innerHTML = [1, 2, 3].map(i => '<span class="' + (i <= st ? 'on' : '') + '">\u2605</span>').join(''); $('cnt').textContent = n + ' of ' + t + ' unlocked';
+  $('hint').textContent = '\u2605 at ' + Math.ceil(t / 3) + '  \u2605\u2605 at ' + Math.ceil(t * 2 / 3) + '  \u2605\u2605\u2605 at all ' + t;
+  $('grid').innerHTML = HTAch.ACH.map(a => { const got = !!s[a.id], hide = a.secret && !got; return '<div class="card ' + (got ? 'got' : 'lock') + '" style="--c:' + (hide ? '#777' : HTAch.color(a)) + '"><div class="n">' + (hide ? '??? Secret' : E(a.name)) + '</div><div class="d">' + (hide ? 'An easter egg. Find it.' : E(a.desc)) + '</div><div class="h">' + (hide ? 'Hidden until you find it.' : E(a.how)) + '</div></div>'; }).join('');
+}
+$('back').onclick = () => HT.go('Index.html', 400);
+$('reset').onclick = () => { if (confirm('Forget every achievement? This cannot be undone.')) { HTAch.reset(); draw(); } };
+addEventListener('keydown', e => { if (e.key === 'Escape') $('back').click(); });
+draw();
+</script></body></html>

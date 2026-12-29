@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>Hunted Threshold - Credits</title>
+<link rel="stylesheet" href="shell.css"><script src="gamedata.js"></script><script src="shell.js"></script><script src="snd.js"></script><script src="achievements.js"></script>
+<style>
+.cr{position:absolute;inset:0;background:#000 center/cover no-repeat;font-family:Georgia,serif;overflow:hidden}
+.cr::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,.55),rgba(0,0,0,.92))}
+#roll{position:absolute;left:50%;transform:translateX(-50%);width:80%;text-align:center;white-space:pre-wrap;line-height:1.5;will-change:transform}
+#roll h2{margin:34px 0 8px;font-weight:400;letter-spacing:.3em;color:#e55;text-shadow:0 0 14px rgba(200,0,0,.6)}
+#end{position:absolute;inset:0;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 2s}
+#end.on{opacity:1}#end h1{font-weight:400;font-size:64px;letter-spacing:.4em;color:#e8e2d0;margin:0;text-shadow:0 0 22px rgba(190,30,30,.7)}#end p{color:#8d877a;letter-spacing:.2em;margin:14px 0 0}
+#btns{margin-top:46px;display:flex;flex-direction:column;gap:12px;opacity:0;transition:opacity 1.5s}#btns.on{opacity:1}
+#btns button{font:20px "Courier New",monospace;letter-spacing:.14em;color:#e8e2d0;background:none;border:2px solid #555;padding:8px 30px;min-width:260px;cursor:pointer}#btns button:hover{border-color:#c00;box-shadow:0 0 14px #a00;color:#fff}
+.skip{position:absolute;right:16px;bottom:12px;font:12px "Courier New",monospace;color:#555;z-index:3}
+</style></head>
+<body><div class="stage full" id="stage"><div class="cr" id="cr"><div id="roll"></div><div class="skip">Esc / Space: skip</div>
+<div id="end"><h1 id="eh"></h1><p id="es"></p><div id="btns"></div></div></div></div>
+<script>
+const P = HTData.load().pages.credits, $ = id => document.getElementById(id), PE = HT.q.get('pe') === '1';
+$('cr').style.backgroundImage = `url('${P.bg}')`;
+const roll = $('roll'); roll.style.fontSize = P.fontSize + 'px'; roll.style.color = P.color;
+roll.innerHTML = String(P.text || '').split('\n').map(l => l.startsWith('#') ? '<h2>' + HTAch.esc(l.replace(/^#+\s*/, '')) + '</h2>' : HTAch.esc(l) || '&nbsp;').join('<br>').replace(/<\/h2><br>/g, '</h2>');
+let music = P.music ? HT.audio(P.music, 'music', { volume: (P.musicVolume == null ? 100 : P.musicVolume) / 100 }) : null, y, fast = 1;
+function layout() { y = $('stage').clientHeight || 616; }
+layout(); let last = performance.now(), ended = false;
+function frame(t) { const dt = Math.min(100, t - last) / 1000; last = t; if (!ended) { y -= (P.speed || 40) * dt * fast; roll.style.transform = `translate(-50%,${y}px)`; if (y < -roll.offsetHeight - 40) finish(); } requestAnimationFrame(frame); }
+requestAnimationFrame(frame);
+function finish() {
+  if (ended) return; ended = true; roll.style.display = 'none'; if (music) { const m = music; let v = 1; const iv = setInterval(() => { v -= .1; if (v <= 0) { clearInterval(iv); m.pause(); } else HT.setVolume(m, v); }, 120); }
+  $('eh').textContent = P.endTitle || 'THE END'; $('es').textContent = P.endSub || ''; $('end').classList.add('on');
+  if (P.endMusic) HT.audio(P.endMusic, 'music');
+  const box = $('btns'); (P.buttons || []).forEach(b => { const e = document.createElement('button'); e.textContent = b.label; e.onclick = () => { if (PE) return; HT.stopAll(); const [k, arg] = String(b.action || '').split(/:(.*)/s); if (k === 'page') HT.go(arg); else if (k === 'night') HT.go('Load.html?night=' + arg); else if (k === 'quit') HT.quit(); else if (k === 'url') HT.open(arg); }; box.appendChild(e); });
+  setTimeout(() => box.classList.add('on'), Math.max(1, P.endHold || 6) * 1000);
+}
+addEventListener('keydown', e => { if (e.key === 'Escape' || e.key === ' ') finish(); }); addEventListener('mousedown', () => fast = 5); addEventListener('mouseup', () => fast = 1);
+</script></body></html>
