@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><link rel="stylesheet" href="shell.css"><script src="gamedata.js"></script><script src="shell.js"></script><script src="snd.js"></script><script src="achievements.js"></script><title>Hunted Threshold</title>
+<style>video,.fb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.fb{background:#000 url('Assets/EndGame/GameOver.png') center/cover no-repeat;display:none}
+.ui{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:flex-end;gap:10px;padding-bottom:50px;background:linear-gradient(transparent 40%,rgba(0,0,0,.85))}
+.ui b{font-size:18px;color:#a66;margin-bottom:6px;letter-spacing:.1em}button{font:22px "Courier New",monospace;color:#e8e2d0;background:none;border:2px solid #555;padding:8px 28px;min-width:260px;cursor:pointer}button:hover{border-color:#c00;box-shadow:0 0 12px #a00}</style></head>
+<body><div class="stage" id="stage"><div class="fb" id="fb"></div><video id="v" autoplay muted></video>
+<div class="ui" id="ui"><b id="by"></b><button id="r">Try again</button><button id="m">Main menu</button></div></div>
+<script>const id=HT.q.get('night')||'night1',by=HT.q.get('by'),P=HTData.load().pages.gameover;if(P.sound)HT.audio(P.sound,'sfx');document.getElementById('r').textContent=P.retry;document.getElementById('m').textContent=P.menu;document.getElementById('fb').style.backgroundImage="url('"+P.image+"')";document.getElementById('v').src=P.video;
+if(HT.q.get('late'))setTimeout(()=>HTAch.unlock('darn_it'),1200);
+if(by&&P.showBy)document.getElementById('by').textContent='Taken by: '+by;
+const v=document.getElementById('v'),ui=document.getElementById('ui');
+function show(){ui.style.display='flex'}v.addEventListener('ended',show);v.addEventListener('error',()=>{v.style.display='none';document.getElementById('fb').style.display='block';setTimeout(show,1500)});
+setTimeout(show,(P.delay||9)*1000);
+document.getElementById('r').onclick=()=>HT.go('Load.html?night='+id,400);document.getElementById('m').onclick=()=>HT.go('Index.html',400);</script></body></html>

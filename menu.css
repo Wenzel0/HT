@@ -1,0 +1,60 @@
+.menu{position:absolute;inset:0;overflow:hidden;background:#030304;font-family:Georgia,"Times New Roman",serif}
+.layer{position:absolute;inset:-30px;background:no-repeat center/cover;will-change:transform}
+#bg{background-image:url('Assets/Menu/Bg.png');animation:breathe 22s ease-in-out infinite alternate;filter:brightness(.8) contrast(1.1)}
+.lowgfx #bg{filter:none}
+@keyframes breathe{from{scale:1}to{scale:1.07}}
+.mist{position:absolute;inset:-20% -50%;background:radial-gradient(ellipse 40% 30% at 20% 60%,rgba(120,125,135,.22),transparent 70%),radial-gradient(ellipse 35% 25% at 65% 40%,rgba(110,110,120,.18),transparent 70%),radial-gradient(ellipse 45% 30% at 90% 75%,rgba(130,120,120,.2),transparent 70%);animation:drift 45s linear infinite;pointer-events:none}
+.mist.b{animation-duration:70s;animation-direction:reverse;opacity:.7}
+#fog{position:absolute;top:0;left:0;width:200%;height:100%;background:url('Assets/Menu/fog.png') 0 0/50% 100% repeat-x;opacity:.3;animation:fogmove 60s linear infinite;pointer-events:none}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-25%)}}@keyframes fogmove{to{transform:translateX(-50%)}}
+#anoflash{position:absolute;inset:0;background:no-repeat center/cover;opacity:0;pointer-events:none;mix-blend-mode:screen}
+.lowgfx #anoflash{mix-blend-mode:normal}
+#static{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:difference;opacity:.5;pointer-events:none}
+.lowgfx #static,.noflash #static{display:none}
+.scan{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px);opacity:.5}
+.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 40% 50%,transparent 25%,rgba(0,0,0,.65) 70%,#000 100%)}
+#nmTint{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 40% 50%,rgba(120,0,0,.0),rgba(150,0,0,.55) 90%);opacity:0;transition:opacity .6s}
+.nm #nmTint{opacity:1;animation:beat 1.1s infinite}
+@keyframes beat{0%,100%{opacity:.7}12%{opacity:1}24%{opacity:.75}36%{opacity:1}}
+#grain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.12;mix-blend-mode:overlay;image-rendering:pixelated}
+.lowgfx #grain{mix-blend-mode:normal;opacity:.06}
+.eyes{position:absolute;width:34px;height:8px;opacity:0;pointer-events:none}
+.eyes i{position:absolute;top:0;width:9px;height:5px;border-radius:50%;background:#ffd7d7;box-shadow:0 0 8px 2px rgba(255,60,60,.8)}.eyes i:first-child{left:0}.eyes i:last-child{right:0}
+.eyes.on{animation:eye 3.2s ease-in-out}
+@keyframes eye{0%,100%{opacity:0;transform:scaleY(.1)}12%,30%{opacity:.9;transform:scaleY(1)}22%{transform:scaleY(.05)}70%{opacity:.9;transform:scaleY(1)}}
+.logo{position:absolute;left:7%;top:7%;width:min(52%,640px);pointer-events:auto;cursor:default}
+.logo img{width:100%;display:none;mix-blend-mode:difference;filter:drop-shadow(0 0 6px rgba(255,255,255,.7));animation:glow 1.5s infinite alternate}
+.lowgfx .logo img{mix-blend-mode:normal;filter:none;animation:none}
+.logo.img img{display:block}.logo.img h1{display:none}
+@keyframes glow{from{filter:drop-shadow(0 0 5px rgba(255,255,255,.6))}to{filter:drop-shadow(0 0 18px #fff)}}
+.logo h1{margin:0;font-weight:400;font-size:60px;line-height:1;letter-spacing:.14em;color:#d9d2c0;text-shadow:0 0 14px rgba(220,60,60,.45);position:relative;animation:jit 4s infinite}
+.logo h1::before,.logo h1::after{content:attr(data-t);position:absolute;left:0;top:0;width:100%;opacity:.7;mix-blend-mode:screen;pointer-events:none}
+.logo h1::before{color:#f33;transform:translate(-2px,0);clip-path:inset(0 0 55% 0);animation:g1 3.1s infinite}.logo h1::after{color:#3cf;transform:translate(2px,0);clip-path:inset(55% 0 0 0);animation:g2 2.6s infinite}
+.lowgfx .logo h1::before,.lowgfx .logo h1::after,.noflash .logo h1::before,.noflash .logo h1::after{display:none}
+@keyframes jit{0%,92%,100%{transform:none}93%{transform:translate(3px,-1px) skewX(6deg)}95%{transform:translate(-4px,1px)}97%{transform:translate(2px,0) skewX(-5deg)}}
+@keyframes g1{0%,90%,100%{transform:translate(-2px,0)}92%{transform:translate(-9px,2px)}96%{transform:translate(6px,-2px)}}@keyframes g2{0%,88%,100%{transform:translate(2px,0)}90%{transform:translate(10px,-2px)}95%{transform:translate(-7px,2px)}}
+.tag{margin-top:12px;letter-spacing:.55em;font:15px "Courier New",monospace;color:#9a948a;text-indent:4px}
+.list{position:absolute;left:8%;top:42%;display:flex;flex-direction:column;gap:6px}
+.it{position:relative;font-size:27px;letter-spacing:.12em;color:#bdb6a6;cursor:pointer;padding:3px 0 3px 22px;transition:transform .18s,color .18s,text-shadow .18s;text-shadow:0 0 6px #000;width:max-content}
+.it::before{content:"";position:absolute;left:0;top:50%;width:0;height:2px;background:#b00;box-shadow:0 0 8px #f00;transition:width .18s}
+.it:hover,.it.sel{color:#fff;transform:translateX(14px);text-shadow:0 0 14px rgba(255,60,60,.8),0 0 2px #fff}.it:hover::before,.it.sel::before{width:14px}
+.it small{font:13px "Courier New",monospace;letter-spacing:.2em;color:#7d776c;margin-left:12px}
+.it.lock{color:#5a554d;cursor:not-allowed}.it.lock:hover{transform:none;text-shadow:none}.it.lock::before{display:none}
+.it.nm{color:#c33}.it.nm:hover,.it.nm.sel{color:#f55;text-shadow:0 0 18px #f00}
+.it.dev{font-size:16px;margin-top:10px;color:#7d776c;letter-spacing:.25em}
+.foot{position:absolute;left:14px;bottom:12px;display:flex;gap:12px;z-index:3}
+.foot a{cursor:pointer;opacity:.65;transition:.2s;color:#ccc;font:13px "Courier New",monospace;border:1px solid #555;padding:3px 7px}.foot a:hover{opacity:1}.foot img{height:26px;display:block}
+.ver{position:absolute;right:14px;bottom:12px;font:13px "Courier New",monospace;color:#fff;opacity:.45;z-index:3}
+.stat{position:absolute;right:16px;top:12px;font:12px "Courier New",monospace;color:#8d877a;letter-spacing:.12em;text-align:right;z-index:3}
+.whisper{position:absolute;left:0;right:0;bottom:56px;text-align:center;font:italic 17px Georgia,serif;color:#a9a396;letter-spacing:.08em;opacity:0;transition:opacity 2s;text-shadow:0 0 8px #000;pointer-events:none}
+.whisper.on{opacity:.75}
+.menu .fadein{position:absolute;inset:0;background:#000;animation:fin 2.2s forwards;pointer-events:none;z-index:20}@keyframes fin{to{opacity:0}}
+.menu.leave>*:not(.fadein){transition:opacity 1.2s;opacity:0}
+#flashRed{position:absolute;inset:0;background:red;opacity:0;pointer-events:none;z-index:30;transition:background .3s}
+.it.hfx-none:hover,.it.hfx-none.sel{transform:none}
+.it.hfx-shake:hover{animation:itshake .25s infinite}.it.hfx-glitch:hover{animation:itglitch .32s infinite;text-shadow:2px 0 #f00,-2px 0 #0cf}
+@keyframes itshake{0%,100%{translate:0 0}25%{translate:-3px 1px}50%{translate:3px -1px}75%{translate:-2px -1px}}
+@keyframes itglitch{0%{translate:0 0;clip-path:inset(0)}30%{translate:4px 0;clip-path:inset(10% 0 55% 0)}60%{translate:-4px 0;clip-path:inset(55% 0 5% 0)}100%{translate:0 0;clip-path:inset(0)}}
+.it.pe-sel{outline:1px dashed #e33;outline-offset:5px}.it.pe-off{opacity:.35}.logo.pe-sel{outline:1px dashed #e33;outline-offset:6px}
+.menu.nofog #fog,.menu.nomist .mist{display:none}.menu.nostatic #static{display:none}.menu.nogr #grain{display:none}.menu.noscan .scan{display:none}.menu.novig .vig{display:none}.menu.nobreathe #bg{animation:none}
+.menu.nologoglitch .logo h1::before,.menu.nologoglitch .logo h1::after{display:none}.menu.nologoglitch .logo h1{animation:none}.menu.nologoglow .logo img{animation:none;filter:none}

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>Hunted Threshold - Game Editor</title>
+<link rel="stylesheet" href="shell.css"><script src="gamedata.js"></script><script src="shell.js"></script><script src="fx.js"></script><script src="snd.js"></script><script src="subs.js"></script><script src="achievements.js"></script>
+<style>
+html,body{background:#0b0b0d}
+#app{position:absolute;inset:0;display:flex;flex-direction:column;font:14px "Courier New",monospace;color:#d9d2c0}
+header{height:48px;display:flex;align-items:center;gap:10px;padding:0 14px;background:#111114;border-bottom:1px solid #3a1515;flex:none}
+header b{letter-spacing:.3em;color:#e55;margin-right:10px}
+#tabs{display:flex;gap:2px}.tb{padding:9px 16px;cursor:pointer;color:#8d877a;letter-spacing:.12em;border-bottom:2px solid transparent}.tb:hover{color:#fff}.tb.on{color:#fff;border-bottom-color:#c22;background:rgba(160,0,0,.15)}
+#status{margin-left:auto;color:#7a9;font-size:12px}
+button,.btn{font:13px "Courier New",monospace;color:#e8e2d0;background:#1a1a1f;border:1px solid #444;padding:6px 12px;cursor:pointer}button:hover{border-color:#c33;background:#2a1212}button.danger:hover{background:#600}button.sm{padding:2px 8px;font-size:12px}
+main{flex:1;display:grid;grid-template-columns:270px 1fr 430px;min-height:0}
+aside,section{min-height:0;overflow:auto}
+#list{border-right:1px solid #2a2a30;background:#0e0e11}#insp{border-left:1px solid #2a2a30;background:#0e0e11;padding:0 12px 40px}
+#center{display:flex;flex-direction:column;background:#050506;position:relative}
+.lh{display:flex;gap:6px;padding:10px;flex-wrap:wrap;border-bottom:1px solid #222;position:sticky;top:0;background:#0e0e11;z-index:2}
+.li{padding:8px 12px;cursor:pointer;border-bottom:1px solid #1b1b20;display:flex;align-items:center;gap:8px}.li:hover{background:#18181c}.li.on{background:#2a1010;border-left:3px solid #c22;padding-left:9px}
+.li .dot{width:8px;height:8px;border-radius:50%;background:#4c4}.li.off .dot{background:#555}.li.off{opacity:.55}.li small{margin-left:auto;color:#777}
+.sec{margin:14px 0;padding-bottom:10px;border-bottom:1px dashed #2a2a30}.sec h3{margin:0 0 8px;font-size:13px;letter-spacing:.2em;color:#e66;font-weight:400}
+.frow{display:grid;grid-template-columns:140px 1fr;gap:4px 8px;align-items:center;margin:6px 0}.frow label{color:#aaa;font-size:12px}.help{grid-column:1/3;font-size:11px;color:#6d6d75;line-height:1.35}
+input[type=text],input[type=number],select{background:#0a0a0c;color:#e8e2d0;border:1px solid #444;padding:5px 7px;font:13px "Courier New",monospace;width:100%;box-sizing:border-box}input:focus,select:focus{outline:1px solid #c22}
+input[type=color]{width:50px;height:26px;border:1px solid #444;background:none;padding:0}input[type=range]{accent-color:#c22;width:100%}
+.chk{display:flex;gap:10px;flex-wrap:wrap}.chk label{display:flex;gap:4px;align-items:center;color:#d9d2c0;font-size:12px}
+.tg{width:44px;height:22px;border:1px solid #666;border-radius:12px;background:#111;position:relative;cursor:pointer}.tg::after{content:"";position:absolute;top:2px;left:3px;width:16px;height:16px;border-radius:50%;background:#777;transition:.15s}.tg.on{background:#500;border-color:#c33}.tg.on::after{left:23px;background:#fff}
+.thumbs{display:flex;flex-wrap:wrap;gap:6px}.th{position:relative;width:74px;height:56px;border:1px solid #444;background:#000 center/cover no-repeat}.th span{position:absolute;right:0;top:0;background:#600;color:#fff;font-size:11px;padding:0 4px;cursor:pointer}.th i{position:absolute;left:2px;bottom:0;font-size:10px;color:#fff;text-shadow:0 0 3px #000;font-style:normal}
+.fxr{display:grid;grid-template-columns:1fr 62px 28px;gap:4px;margin:4px 0;padding:6px;background:#141418;border:1px solid #2a2a30}.fxr .sub{grid-column:1/4;display:flex;gap:6px;align-items:center;font-size:11px;color:#888}.fxr .sub input,.fxr .sub select{width:70px}
+.ftab{width:100%;border-collapse:collapse;font-size:12px}.ftab td,.ftab th{padding:3px;border-bottom:1px solid #222;text-align:left}.ftab input[type=number]{width:54px;padding:2px}.ftab tr.sel{background:#2a1010}.ftab tr.off{opacity:.45}.ftab .im{width:40px;height:30px;background:#000 center/cover no-repeat;border:1px solid #444;cursor:pointer}
+.tbar{display:flex;gap:6px;padding:8px;flex-wrap:wrap;background:#0e0e11;border-bottom:1px solid #222;align-items:center}.tbar select{width:auto}
+.gwrap{flex:1;position:relative;min-height:0}.gframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.log{padding:4px 10px;font-size:11px;color:#7a9;background:#0e0e11;border-top:1px solid #222;min-height:16px}
+.gfc{flex:1;display:flex;align-items:center;justify-content:center;position:relative;min-height:0;overflow:hidden}
+.gf{position:relative;width:865px;height:616px;overflow:hidden;background:#111 center/cover;transform-origin:50% 50%;flex:none;cursor:move;outline:1px solid #555}
+.gf .grid{position:absolute;inset:0;pointer-events:none;background:linear-gradient(#f334 0 0) 50% 0/1px 100% no-repeat,linear-gradient(#f334 0 0) 0 50%/100% 1px no-repeat}
+.gf img.f{position:absolute;left:50%;bottom:0;height:616px;width:auto;transform-origin:50% 100%;pointer-events:none;-webkit-user-drag:none}
+.cards{padding:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;overflow:auto}.card{background:#111115;border:1px solid #2a2a30;padding:12px}.card h4{margin:0 0 6px;color:#e66;letter-spacing:.1em}.card p{color:#777;font-size:12px;margin:4px 0 10px}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;z-index:999}#modal.on{display:flex}
+.mbox{width:min(900px,92vw);height:min(640px,88vh);background:#0e0e11;border:1px solid #c22;display:flex;flex-direction:column}.mbox header{height:auto;padding:8px 12px}.mbox .mb{flex:1;overflow:auto;padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.pi{width:112px;cursor:pointer;border:2px solid #333;padding:2px;background:#000;font-size:10px;word-break:break-all;text-align:center;color:#999}.pi.on{border-color:#e33;background:#300}.pi .im{height:72px;background:#111 center/contain no-repeat}
+.pa{width:100%;display:flex;gap:8px;align-items:center;padding:5px 8px;cursor:pointer;border:1px solid #2a2a30}.pa.on{border-color:#e33;background:#300}.empty{color:#666;padding:30px;text-align:center;width:100%}
+</style></head>
+<body><div id="app">
+<header><b>GAME EDITOR</b><div id="tabs"></div><span id="status">Loaded</span><button id="bSave">Save</button><button id="bExp">Export</button><button id="bImp">Import</button><button id="bRes" class="danger">Reset all</button><button id="bBack">&larr; Menu</button></header>
+<main><aside id="list"></aside><section id="center"></section><aside id="insp"></aside></main></div>
+<div id="modal"></div><input type="file" id="fImp" accept=".json" style="display:none">
+<script src="editor.js"></script>
+</body></html>

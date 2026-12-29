@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><link rel="stylesheet" href="shell.css"><script src="gamedata.js"></script><script src="shell.js"></script><title>Hunted Threshold</title>
+<style>.bg{position:absolute;inset:0;background:url('Assets/Load/End.png') center/cover no-repeat;opacity:0;animation:fi 3s forwards 5s,gm 5s infinite 5s}
+.nc{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:2}.note{font-size:32px;line-height:1.5;white-space:nowrap;border-right:2px solid #fff;min-height:48px;padding-right:4px}
+@keyframes fi{to{opacity:1}}@keyframes gm{0%{transform:translate(1px,-1px)}20%{transform:translate(-2px,2px)}40%{transform:translate(3px,-3px)}60%{transform:translate(-1px,1px)}100%{transform:translate(0,0)}}</style></head>
+<body><div class="stage" id="stage"><div class="bg"></div><div class="nc"><p class="note" id="n"></p></div></div>
+<script>
+const P=HTData.load().pages.note;document.querySelector('.bg').style.backgroundImage="url('"+P.bg+"')";const notes0=["It hunts you","you are not alone","Don't look back","They whisper at night","Shadows move on their own","Leave while you can","It sees everything","Silence is your only friend","You can't escape","Turn around","There is no way out","The walls have eyes","Every step you take, it's closer","Run now","The darkness is alive","Faint breathing behind you","Your heartbeat is not alone","Turn off the light","You are not safe","Listen closely","Footsteps in the distance","A figure in the corner","Time is running out","Your reflection is wrong","Don't answer the knock","They are in the walls","You were warned","Something is smiling in the dark","Don't let it hear you breathe"];
+const notes=(P.notes&&P.notes.length)?P.notes:notes0,txt=HT.pick(notes),el=document.getElementById('n');let i=0,done=false;
+function leave(){if(done)return;done=true;HT.go('Index.html',700)}
+function type(){if(P.typing===false)i=txt.length;if(i<txt.length){HT.audio(txt[i]===' '?'Assets/Sound/Keyp1.ogg':'Assets/Sound/Keyp'+(Math.floor(Math.random()*9)+2)+'.ogg','sfx',{volume:.6});el.textContent=txt.slice(0,++i)+'|';setTimeout(type,HT.pick([80,50,70,40]))}
+else{el.textContent=txt;const a=P.sound?HT.audio(P.sound,'sfx'):{addEventListener(ev,f){if(ev==='ended')setTimeout(f,1800)}};a.addEventListener('ended',()=>{el.style.display='none';setTimeout(leave,700)});a.addEventListener('error',()=>setTimeout(leave,1500))}}
+setTimeout(type,2000);addEventListener('keydown',e=>{if(e.key==='Escape')leave()});</script></body></html>

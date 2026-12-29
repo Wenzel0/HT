@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><link rel="stylesheet" href="shell.css"><script src="gamedata.js"></script><script src="shell.js"></script><title>Loading...</title>
+<style>.img{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;filter:blur(10px);animation:fi 3s ease-out forwards,bi 5s ease-out forwards,zi 12s ease-in forwards}
+.red .img{animation:fi 3s forwards,sh .01s infinite,ga .3s infinite}.lowgfx .img{filter:none}
+.tx{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;animation:ft 3s ease-out 2s forwards;text-align:center}
+.tx h1{font-size:48px;margin:0}.tx h3{font-size:24px;margin:6px 0 0;font-weight:400}
+video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:screen;display:none;pointer-events:none}.red video{display:block}
+.gt{position:absolute;bottom:20px;right:40px;font-size:18px;animation:gt .5s infinite;display:none}.red .gt{display:block}
+.fo{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+@keyframes fi{to{opacity:1;filter:blur(0)}}@keyframes bi{from{filter:blur(10px)}to{filter:blur(0)}}@keyframes zi{from{transform:scale(1)}to{transform:scale(1.5)}}@keyframes ft{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes sh{0%{transform:translate(0,0)}50%{transform:translate(1px,-1px)}100%{transform:translate(-1px,1px)}}@keyframes ga{0%{clip-path:inset(0 0 90% 0);opacity:.9}20%{clip-path:inset(10% 0 60% 0);opacity:.6}40%{clip-path:inset(30% 0 30% 0)}60%{clip-path:inset(50% 0 10% 0);opacity:.8}80%{clip-path:inset(80% 0 0 0);opacity:.5}100%{clip-path:inset(0 0 90% 0)}}
+@keyframes gt{0%{text-shadow:2px 0 red,-2px 0 cyan}50%{text-shadow:2px 2px magenta,-2px -2px yellow}100%{text-shadow:0 0 0}}
+@keyframes fo{to{opacity:1}}@keyframes bo{to{filter:blur(10px)}}</style></head>
+<body><div class="stage" id="stage"><div class="img" id="img"></div><div class="tx"><h1 id="h"></h1><h3 id="s"></h3></div><div class="gt">Preparing your destination.</div><div class="fo" id="fo"></div></div>
+<script>
+const id=HT.q.get('night')||'night1',D=HTData.load(),N=D.nights[id]||D.nights.night1,red=N.theme==='red',P=D.pages.load;
+if(red)document.getElementById('stage').classList.add('red');
+document.getElementById('img').style.backgroundImage='url("'+(N.loadImg||N.bg)+'")';
+document.getElementById('h').textContent=red?'':N.title;document.getElementById('s').textContent=red?'':N.subtitle;
+if(N.loadMusic&&P.music!==false)HT.audio(N.loadMusic,'music');const im=document.getElementById('img');if(!P.blur)im.style.filter='none';if(!P.zoom)im.style.animation='fi 3s ease-out forwards,bi 5s ease-out forwards';if(red&&!P.glitchRed)im.style.animation='fi 3s forwards';if(red&&!P.staticRed)document.querySelector('video').style.display='none';document.querySelector('.tx').style.animationDelay=(P.textDelay==null?2:P.textDelay)+'s';
+const T=(red?P.durationRed:P.duration)*1000||(red?5000:10000);setTimeout(()=>{document.getElementById('fo').style.animation='fo 3s ease-in forwards'},T-3000);
+setTimeout(()=>{HT.go('Game.html?night='+id,50)},T);addEventListener('keydown',e=>{if(e.key==='Escape')HT.go('Index.html',200)});</script></body></html>

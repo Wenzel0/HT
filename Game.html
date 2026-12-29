@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>Hunted Threshold</title>
+<link rel="stylesheet" href="shell.css"><link rel="stylesheet" href="game.css">
+<script src="gamedata.js"></script><script src="shell.js"></script><script src="fx.js"></script><script src="snd.js"></script><script src="achievements.js"></script><script src="subs.js"></script><script src="features.js"></script></head>
+<body>
+<div class="stage" id="stage">
+  <div class="world" id="world">
+    <div class="pan" id="pan"><div class="bg" id="bgBase"></div><div class="bg ano" id="bgAno"></div></div>
+    <div class="ov blood" id="ovBlood"></div><div class="ov vig" id="ovVig"></div>
+    <canvas id="grain" width="160" height="114"></canvas><div id="flick"></div><div id="blackout"></div>
+  </div>
+  <div class="clock"><div id="time">12:00 AM</div><div id="day"></div></div>
+  <button class="nav l" id="navL"></button><button class="nav r" id="navR"></button>
+  <button class="nbbtn" id="nbBtn"></button>
+  <div class="notebook" id="notebook"><div id="kbSel"></div><div class="nb-spill"></div><div class="nb-glass"></div><div id="nbText">Starting-up Computer...</div><div id="nbBat">100%</div>
+    <div class="radar" id="radar" aria-hidden="true"><div class="r-title">ROOM RADAR</div><div class="r-axis"><span>&#9664; LEFT</span><span>RIGHT &#9654;</span></div><div class="r-field" id="radarField"><i class="r-line" id="rLine"></i></div><div class="r-legend"><b class="blue">&#9679; far</b><b class="yellow">&#9679; nearby</b><b class="red">&#9679; near</b></div></div></div>
+  <div class="scanwave" id="scanWave"></div>
+  <div id="casBtn"></div><div id="casImg"><i id="casLed"></i><b id="casLbl">READY</b><button id="casClear"></button></div>
+  <div class="blind" id="blind"></div>
+  <div id="subs"></div>
+  <div class="panel" id="endChoice"><h2>WHERE TO?</h2><div id="endBtns" style="display:flex;flex-direction:column;gap:12px"></div></div>
+  <div class="panel" id="pause"><h2>PAUSED</h2><button id="pResume">Resume</button><button id="pMenu">Main menu</button></div>
+  <div id="kbHint"></div><div id="indStatus"></div><div id="indList"></div><div id="testtag"></div>
+</div>
+<div class="stage jover" id="jover"><div id="jwrap"></div></div>
+<script src="game.js"></script>
+</body></html>

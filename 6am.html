@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><link rel="stylesheet" href="shell.css"><script src="gamedata.js"></script><script src="shell.js"></script><script src="snd.js"></script><script src="achievements.js"></script><title>Hunted Threshold</title>
+<style>#t{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:48px;opacity:0;animation:fi 1s forwards}#st{opacity:1;transition:opacity 5s}
+.bl{animation:bk .1s step-start 10 alternate}@keyframes fi{to{opacity:1}}@keyframes bk{50%{opacity:0}}</style></head>
+<body><div class="stage" id="stage"><div id="t"></div></div>
+<script>const id=HT.q.get('night')||'night1',D=HTData.load(),N=D.nights[id]||{};const PEm=HT.q.get('pe')==='1';if(!PEm)HTData.progress.win(id);
+try{const w=PEm?null:JSON.parse(sessionStorage.getItem('ht_win')||'null');sessionStorage.removeItem('ht_win');if(w&&w.night===id){setTimeout(()=>{HTAch.unlock(id==='nightmare'?'beat_nightmare':id==='night2'?'night2':'survived');if(w.luddites)HTAch.unlock('luddites')},1500)}}catch(e){}
+const P=D.pages.sixam;if(P.sound)HT.audio(P.sound,'sfx');const t=document.getElementById('t');const f=P.first.split(':');t.innerHTML=f[0]+'<span id="c">:</span>'+f[1];
+setTimeout(()=>document.getElementById('c').classList.add('bl'),1000);setTimeout(()=>t.textContent=P.second,2000);
+setTimeout(()=>{document.getElementById('stage').style.transition='opacity 5s';document.getElementById('stage').style.opacity=0},5000);
+setTimeout(()=>{if(PEm)return;location.href=N.next&&D.nights[N.next]?'Load.html?night='+N.next:'Index.html'},(P.hold||10)*1000);</script></body></html>

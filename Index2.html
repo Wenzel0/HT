@@ -1,0 +1,7 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><link rel="stylesheet" href="shell.css"><script src="gamedata.js"></script><script src="shell.js"></script><title>Hunted Threshold</title>
+<style>#t{position:absolute;inset:0;background:url('Assets/Menu/title.png') center/contain no-repeat;opacity:0;animation:in 3s forwards}#t.out{animation:out 2s forwards}
+#nm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:44px;letter-spacing:.3em;color:#c9c2b2;z-index:-1}
+@keyframes in{to{opacity:1}}@keyframes out{to{opacity:0}}</style></head>
+<body><div class="stage" id="stage"><div id="nm">HUNTED THRESHOLD</div><div id="t"></div></div>
+<script>const P=HTData.load().pages.splash;document.getElementById('nm').textContent=P.text;document.getElementById('t').style.backgroundImage="url('"+P.image+"')";let go=false;function next(){if(go)return;go=true;document.getElementById('t').classList.add('out');setTimeout(()=>HT.go('Warning.html',400),1800)}
+setTimeout(next,Math.max(1,P.hold)*1000);addEventListener('click',next);addEventListener('keydown',next);</script></body></html>

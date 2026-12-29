@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>Hunted Threshold - Settings</title>
+<link rel="stylesheet" href="shell.css">
+<script src="gamedata.js"></script><script src="shell.js"></script>
+<style>
+.op{position:absolute;inset:0;background:#050506 url('Assets/Opti/BgOp.png') center/cover no-repeat;font-family:Georgia,serif}
+.op::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,.55),rgba(0,0,0,.92))}
+.op::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 1px,transparent 1px 3px);opacity:.5}
+h1{position:absolute;left:6%;top:30px;margin:0;font-weight:400;letter-spacing:.35em;font-size:38px;color:#d9d2c0;z-index:2;text-shadow:0 0 12px rgba(200,40,40,.5)}
+.tabs{position:absolute;left:6%;top:120px;display:flex;flex-direction:column;gap:4px;z-index:2}
+.tab{padding:8px 26px 8px 18px;font-size:21px;letter-spacing:.2em;color:#8d877a;cursor:pointer;border-left:3px solid transparent;transition:.15s}
+.tab:hover{color:#fff}.tab.on{color:#fff;border-left-color:#b00;text-shadow:0 0 12px rgba(255,60,60,.6);background:linear-gradient(90deg,rgba(150,0,0,.25),transparent)}
+.pane{position:absolute;left:26%;right:6%;top:110px;bottom:70px;overflow:auto;z-index:2;padding-right:14px}
+.pane::-webkit-scrollbar{width:8px}.pane::-webkit-scrollbar-thumb{background:#522}
+.row{display:grid;grid-template-columns:260px 1fr;gap:6px 20px;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.row.dis{opacity:.4;pointer-events:none}
+.row label{font:16px "Courier New",monospace;letter-spacing:.06em;color:#d9d2c0}
+.row .help{grid-column:1 / 3;font:12px "Courier New",monospace;color:#7d776c;line-height:1.4}
+select,input[type=range]{font:15px "Courier New",monospace;background:#0c0c0e;color:#e8e2d0;border:1px solid #555;padding:6px 8px;max-width:300px}
+select:focus{outline:1px solid #b00}input[type=range]{padding:0;accent-color:#c00;width:260px}
+.tg{width:54px;height:26px;border:1px solid #666;border-radius:14px;background:#111;position:relative;cursor:pointer;transition:.2s}
+.tg::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#777;transition:.2s}
+.tg.on{background:#500;border-color:#c33}.tg.on::after{left:31px;background:#fff;box-shadow:0 0 8px #f33}
+.val{font:14px "Courier New",monospace;color:#a99;margin-left:10px}
+.bar{position:absolute;left:6%;right:6%;bottom:22px;display:flex;gap:14px;z-index:2}
+.btn{font:19px "Courier New",monospace;letter-spacing:.12em;color:#e8e2d0;background:none;border:2px solid #555;padding:7px 24px;cursor:pointer}
+.btn:hover{border-color:#c00;box-shadow:0 0 12px #a00;color:#fff}.btn.sp{margin-left:auto}
+.note{font:12px "Courier New",monospace;color:#9a8;align-self:center}
+.modal{position:absolute;inset:0;z-index:20;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center}
+.modal.on{display:flex}.mb p{white-space:pre-line}.mb{border:2px solid #b00;background:#080808;padding:26px 34px;text-align:center;max-width:520px;font:16px "Courier New",monospace;line-height:1.5}
+.mb .btn{margin:14px 6px 0}
+.fi{position:absolute;inset:0;background:#000;animation:fi .6s forwards;z-index:30;pointer-events:none}@keyframes fi{to{opacity:0}}
+</style></head>
+<body><div class="stage full" id="stage"><div class="op">
+<h1>SETTINGS</h1><div class="tabs" id="tabs"></div><div class="pane" id="pane"></div>
+<div class="bar"><button class="btn" id="back">BACK</button><span class="note" id="note"></span><button class="btn sp" id="reset">RESET</button></div>
+<div class="modal" id="modal"><div class="mb"><p id="mt"></p><button class="btn" id="m1"></button><button class="btn" id="m2"></button><button class="btn" id="m3"></button></div></div>
+<div class="fi"></div></div></div>
+<script>
+(() => {
+const $ = id => document.getElementById(id), S = HT.S, orig = JSON.parse(JSON.stringify(S));
+const SZ = ['960x540', '1280x720', '1366x768', '1600x900', '1920x1080', '880x654'].map(v => [v, v.replace('x', ' x ') + (v === '880x654' ? '  (original)' : '')]);
+const TABS = {
+  DISPLAY: [
+    { k: 'fullscreen', t: 'tg', l: 'Fullscreen', h: 'F11 toggles it any time. The game always fills the whole window - no hard-coded box.' },
+    { k: 'windowSize', t: 'sel', l: 'Window size', o: SZ, dis: () => S.fullscreen, h: 'Used in windowed mode only (disabled while fullscreen).' },
+    { k: 'res', t: 'sel', l: 'Resolution', o: [['auto', 'Auto'], [100, 'Native 100%'], [75, '75%'], [50, '50%  (weak PCs)'], [35, '35%'], [25, '25%  (potato)']], reload: 1, h: 'Draws EVERY page at a smaller size and zooms it back to fill the screen: 50% = a quarter of the pixels to draw. Auto uses 50% on machines reporting 2 GB of memory or less.' },
+    { k: 'pix', t: 'sel', l: 'Pixel look', o: [['auto', 'Auto (on below 100%)'], ['on', 'On'], ['off', 'Off']], reload: 1, h: 'Hard-edged pixels for pictures and text. Chromium always smooths the final zoom a little, so it looks chunky-soft rather than razor-sharp.' },
+    { k: 'wide', t: 'tg', l: 'Wide view', h: 'ON: the game uses the whole screen width (the room just gets wider). OFF: the original 865 x 616 box with black bars.' },
+    { k: 'fps', t: 'tg', l: 'FPS counter', h: 'Shows the real frame rate in the top-left corner.' },
+    { k: 'fpsLimit', t: 'sel', l: 'FPS limit', o: [[0, 'Unlimited'], [120, '120'], [60, '60'], [30, '30']], h: 'Caps the game loop (camera, effects, grain). Lower = cooler and quieter laptop.' },
+    { k: 'software', t: 'tg', l: 'Compatibility mode', restart: 1, h: 'Turns the GPU off (software rendering). Try it if you get a black screen or crashes. Needs a restart.' }
+  ],
+  GRAPHICS: [
+    { k: 'lowgfx', t: 'tg', l: 'Lower graphics', h: 'Turns off blend modes, film flicker, blur and filter effects (glitch / fisheye / motion blur). Always on when Resolution is below 100%.' },
+    { k: 'grain', t: 'tg', l: 'Film grain', h: 'Live noise over the picture.' },
+    { k: 'camMove', t: 'sel', l: 'Camera movement', o: [[0, 'Off'], [0.5, 'Low'], [1, 'Normal'], [1.5, 'High']], h: 'Realistic handheld sway, breathing and tilt while you pan.' },
+    { k: 'motionBlur', t: 'tg', l: 'Motion blur', h: 'Directional blur while the camera moves fast.' },
+    { k: 'glitch', t: 'tg', l: 'Glitch effects', h: 'RGB split and tearing on anomalies and jumpscares.' },
+    { k: 'fisheye', t: 'tg', l: 'Catfish (fisheye) lens', h: 'Barrel-lens distortion used by some anomalies and jumpscares.' },
+    { k: 'reduceFlash', t: 'tg', l: 'Reduce flashing', h: 'Calms strobing: no flicker overlay, no flashes, weaker glitch and red pulses, no random blackouts in the menu.' }
+  ],
+  AUDIO: [
+    { k: 'master', t: 'rng', l: 'Master volume' }, { k: 'music', t: 'rng', l: 'Music volume', h: 'Menu, ambience and night music.' }, { k: 'sfx', t: 'rng', l: 'Effects volume', h: 'Notebook, scans, anomalies and jumpscares.' }
+  ],
+  CONTROLS: [
+    { k: 'keyboard', t: 'tg', l: 'Keyboard controls', h: 'Play without a mouse. Off = the keys below do nothing (the mouse always works). In game, press Shift once to show small key hints on the HUD, press it again to hide them.' },
+    { t: 'keys' }
+  ],
+  GAMEPLAY: [
+    { k: 'camMode', t: 'sel', l: 'Camera control', o: [['edge', 'Classic: hover the screen edges'], ['follow', 'Follow the cursor']], h: 'Classic is the original behavior. Follow moves the room with your mouse.' }
+  ]
+};
+let tab = 'DISPLAY', dirtyRestart = false, cheatsOn = false, buf = '';
+const CHEATS = [
+  { k: 'indicators', l: 'Cheat: Indicators', h: 'Hint text that tells you what every danger is and what to do: anomaly countdown, battery warnings, radar timing, what is harmless (Emil, Jen).' },
+  { k: 'infBattery', l: 'Cheat: Infinite battery', h: 'The laptop battery never drains.' },
+  { k: 'extraTime', l: 'Cheat: Double anomaly time', h: 'You get twice as long to clear every anomaly before its jumpscare.' }
+];
+/* the cheats stay hidden until the code is typed while the GAMEPLAY tab is open */
+addEventListener('keydown', e => { if (tab !== 'GAMEPLAY' || e.ctrlKey || e.altKey || e.metaKey || e.key.length !== 1) return; buf = (buf + e.key.toLowerCase()).slice(-12); if (!cheatsOn && (buf.endsWith('cheater') || buf.endsWith('6534732'))) { cheatsOn = true; buf = ''; HT.audio('Assets/Sound/Confirm.ogg', 'sfx'); render(); $('note').textContent = 'Cheats unlocked'; setTimeout(() => $('note').textContent = '', 2500); } });
+const save = () => { HTData.saveSettings(S); };
+function render() {
+  $('tabs').innerHTML = ''; Object.keys(TABS).forEach(n => { const d = document.createElement('div'); d.className = 'tab' + (n === tab ? ' on' : ''); d.textContent = n; d.onclick = () => { tab = n; render(); }; $('tabs').appendChild(d); });
+  const pane = $('pane'); pane.innerHTML = '';
+  TABS[tab].forEach(c => {
+    if (c.t === 'keys') return keysUI(pane);
+    const row = document.createElement('div'); row.className = 'row' + (c.dis && c.dis() ? ' dis' : ''); const lb = document.createElement('label'); lb.textContent = c.l; row.appendChild(lb);
+    let el;
+    if (c.t === 'tg') { el = document.createElement('div'); el.className = 'tg' + (S[c.k] ? ' on' : ''); el.onclick = () => set(c, !S[c.k]); }
+    else if (c.t === 'sel') { el = document.createElement('select'); c.o.forEach(([v, n]) => { const o = document.createElement('option'); o.value = v; o.textContent = n; if (String(S[c.k]) === String(v)) o.selected = true; el.appendChild(o); }); el.onchange = () => { const v = el.value; set(c, isNaN(+v) || v === '' ? v : +v); }; }
+    else { el = document.createElement('span'); const r = document.createElement('input'), v = document.createElement('span'); r.type = 'range'; r.min = 0; r.max = 100; r.value = S[c.k]; v.className = 'val'; v.textContent = S[c.k] + '%'; r.oninput = () => { S[c.k] = +r.value; v.textContent = r.value + '%'; }; r.onchange = () => { save(); HT.audio('Assets/Sound/Confirm.ogg', c.k === 'music' ? 'music' : 'sfx'); }; el.append(r, v); }
+    row.appendChild(el); if (c.h) { const h = document.createElement('div'); h.className = 'help'; h.textContent = c.h; row.appendChild(h); } pane.appendChild(row);
+  });
+  if (tab === 'GAMEPLAY' && cheatsOn) {
+    const hd = document.createElement('div'); hd.className = 'row'; hd.style.cssText = 'display:block;border:0;padding-top:26px'; hd.innerHTML = '<label style="color:#e55;letter-spacing:.3em;font-size:18px">CHEATS</label><div class="help" style="margin-top:6px;color:#b66">Turning ANY cheat on disables achievements (nothing unlocks while a cheat is on).</div>'; pane.appendChild(hd);
+    S.cheats = S.cheats || {};
+    CHEATS.forEach(c => { const row = document.createElement('div'); row.className = 'row'; const lb = document.createElement('label'); lb.textContent = c.l; const tg = document.createElement('div'); tg.className = 'tg' + (S.cheats[c.k] ? ' on' : ''); tg.onclick = () => { S.cheats[c.k] = !S.cheats[c.k]; save(); render(); }; const h = document.createElement('div'); h.className = 'help'; h.textContent = c.h; row.append(lb, tg, h); pane.appendChild(row); });
+    const hide = document.createElement('button'); hide.className = 'btn'; hide.style.marginTop = '14px'; hide.textContent = 'HIDE CHEATS'; hide.onclick = () => { cheatsOn = false; render(); }; pane.appendChild(hide);
+  }
+}
+const KEYNAMES = [['left', 'Look left'], ['right', 'Look right'], ['notebook', 'Notebook open / close'], ['up', 'Notebook: select up'], ['down', 'Notebook: select down'], ['select', 'Notebook: confirm'], ['cassette', 'Cassette player open / close'], ['cassPlay', 'Cassette player: play']];
+const kdisp = k => ({ enter: 'Enter', space: 'Space', arrowup: '\u2191', arrowdown: '\u2193', arrowleft: '\u2190', arrowright: '\u2192' })[k] || String(k).toUpperCase();
+let capturing = null;
+function keysUI(pane) {
+  S.keys = Object.assign({}, HTData.DEFAULT_SETTINGS.keys, S.keys);
+  KEYNAMES.forEach(([id, name]) => {
+    const row = document.createElement('div'); row.className = 'row' + (S.keyboard === false ? ' dis' : ''); const lb = document.createElement('label'); lb.textContent = name;
+    const b = document.createElement('button'); b.className = 'btn'; b.style.cssText = 'padding:4px 16px;font-size:16px;min-width:130px'; b.textContent = capturing === id ? 'press a key...' : kdisp(S.keys[id]); if (capturing === id) b.style.borderColor = '#e33';
+    b.onclick = () => { capturing = id; render(); b.blur(); }; row.append(lb, b); pane.appendChild(row);
+  });
+  const r = document.createElement('div'); r.className = 'row'; const d = document.createElement('div'); d.className = 'help'; d.style.gridColumn = '1 / 3'; d.textContent = 'Click a key, then press the new one (Esc cancels). If it is already used, the two actions swap. Menu: the same up / down / confirm keys also work on the main menu.'; r.appendChild(d); pane.appendChild(r);
+  const rb = document.createElement('button'); rb.className = 'btn'; rb.style.marginTop = '12px'; rb.textContent = 'RESET KEYS'; rb.onclick = () => { S.keys = Object.assign({}, HTData.DEFAULT_SETTINGS.keys); save(); render(); }; pane.appendChild(rb);
+}
+addEventListener('keydown', e => {
+  if (!capturing) return; e.preventDefault(); e.stopImmediatePropagation(); if (['Shift', 'Control', 'Alt', 'Meta'].includes(e.key)) return;
+  if (e.key !== 'Escape') { const n = e.key === ' ' ? 'space' : e.key.toLowerCase(), old = S.keys[capturing], other = Object.keys(S.keys).find(k => k !== capturing && S.keys[k] === n); if (other) S.keys[other] = old; S.keys[capturing] = n; save(); }
+  capturing = null; render();
+}, true);
+function set(c, v) {
+  S[c.k] = v; save();
+  if (c.restart) { dirtyRestart = !!S.software !== !!orig.software; $('note').textContent = dirtyRestart ? 'Restart needed for Compatibility mode' : ''; }
+  if (c.reload) { setTimeout(() => location.reload(), 120); return; }
+  if (c.k === 'fullscreen') setTimeout(render, 150); else render();
+}
+function modal(txt, btns) { $('mt').textContent = txt; ['m1', 'm2', 'm3'].forEach((id, i) => { const b = $(id), d = btns[i]; b.style.display = d ? '' : 'none'; if (d) { b.textContent = d[0]; b.onclick = () => { $('modal').classList.remove('on'); d[1](); }; } }); $('modal').classList.add('on'); }
+$('back').onclick = () => {
+  if (dirtyRestart) return modal('Compatibility mode changed.\nThe game must restart to apply it.', [['RESTART NOW', () => { save(); if (HT.api) HT.api.relaunch(); else location.reload(); }], ['CANCEL CHANGE', () => { S.software = orig.software; dirtyRestart = false; $('note').textContent = ''; save(); render(); }], ['STAY', () => {}]]);
+  HT.go('Index.html', 400);
+};
+$('reset').onclick = () => modal('Reset ALL settings to default?', [['RESET', () => { const d = HTData.DEFAULT_SETTINGS; Object.keys(S).forEach(k => delete S[k]); Object.assign(S, d); save(); location.reload(); }], ['CANCEL', () => {}]]);
+addEventListener('keydown', e => { if (e.key === 'Escape') { if ($('modal').classList.contains('on')) $('modal').classList.remove('on'); else $('back').click(); } });
+render();
+})();
+</script></body></html>

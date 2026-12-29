@@ -1,0 +1,2150 @@
+{
+ "version": 5,
+ "fxSounds": {
+  "flicker": {
+   "mode": "custom",
+   "files": [
+    "Assets/Sound/lightflicker.ogg",
+    "Assets/Sound/lightflicker2.ogg",
+    "Assets/Sound/lightflicker3.ogg",
+    "Assets/Sound/lightflicker4.ogg"
+   ],
+   "volume": 45
+  },
+  "glitch": {
+   "mode": "custom",
+   "files": [
+    "Assets/Sound/glitch.ogg",
+    "Assets/Sound/glitch2.ogg",
+    "Assets/Sound/glitch3.ogg",
+    "Assets/Sound/glitch4.ogg",
+    "Assets/Sound/glitch5.ogg"
+   ],
+   "volume": 80
+  },
+  "fisheye": {
+   "mode": "none",
+   "files": [],
+   "volume": 80
+  },
+  "shake": {
+   "mode": "none",
+   "files": [],
+   "volume": 80
+  },
+  "flash": {
+   "mode": "none",
+   "files": [],
+   "volume": 80
+  }
+ },
+ "subtitleStyle": {
+  "font": "Georgia, serif",
+  "fontFile": "",
+  "size": 26,
+  "weight": "700",
+  "italic": false,
+  "color": "#f2ece0",
+  "outline": "#000000",
+  "glow": "",
+  "bg": "rgba(0,0,0,.45)",
+  "pos": "bottom",
+  "letterSpacing": 1,
+  "effect": "none",
+  "typewriter": false,
+  "typeSpeed": 45,
+  "typeSound": "",
+  "inAnim": "fade",
+  "inMs": 400,
+  "loop": "none",
+  "outAnim": "fade",
+  "outMs": 500
+ },
+ "calls": [
+  {
+   "id": "call1",
+   "name": "Jen - Night 1",
+   "speaker": "Jen",
+   "nights": [
+    "night1"
+   ],
+   "enabled": true,
+   "first": [
+    35,
+    60
+   ],
+   "ring": "Assets/Sound/calls/calling.ogg",
+   "audio": "Assets/Sound/calls/call.ogg",
+   "end": "Assets/Sound/calls/endCall.ogg",
+   "ignore": 5,
+   "volume": 100,
+   "subtitles": [],
+   "style": {}
+  },
+  {
+   "id": "call2",
+   "name": "Jen - Night 2",
+   "speaker": "Jen",
+   "nights": [
+    "night2"
+   ],
+   "enabled": true,
+   "first": [
+    35,
+    60
+   ],
+   "ring": "Assets/Sound/calls/calling.ogg",
+   "audio": "Assets/Sound/calls/call.ogg",
+   "end": "Assets/Sound/calls/endCall.ogg",
+   "ignore": 5,
+   "volume": 100,
+   "subtitles": [],
+   "style": {}
+  },
+  {
+   "id": "call3",
+   "name": "unammed",
+   "speaker": "person",
+   "nights": [
+    "nightmare"
+   ],
+   "enabled": true,
+   "first": [
+    35,
+    60
+   ],
+   "ring": "Assets/Sound/calls/calling.ogg",
+   "audio": "Assets/Sound/calls/herdeath.ogg",
+   "end": "Assets/Sound/calls/endCall.ogg",
+   "ignore": 10,
+   "volume": 100,
+   "subtitles": [
+    {
+     "start": 0,
+     "end": 9,
+     "text": "*screaming*"
+    }
+   ],
+   "style": {
+    "size": 10,
+    "weight": "400",
+    "italic": true,
+    "color": "#ff0000",
+    "bg": "rgba(0,0,0,.0)",
+    "typeSound": "Assets/Sound/keyp2.ogg",
+    "typewriter": true,
+    "font": "\"Courier New\", monospace",
+    "effect": "glitch"
+   }
+  }
+ ],
+ "customAch": [
+  {
+   "id": "custom_1",
+   "name": "Where am i?",
+   "desc": "my head hurts, am i bleeding?",
+   "how": "your nightmare",
+   "mood": "blood",
+   "secret": false
+  }
+ ],
+ "sounds": [
+  {
+   "id": "sound1",
+   "name": "somethings off",
+   "enabled": true,
+   "file": "Assets/Sound/Sound5.ogg",
+   "volume": 100,
+   "repeat": 1,
+   "gap": 400,
+   "chance": 37,
+   "weight": 1,
+   "pan": "center",
+   "pitch": 1,
+   "lowpass": 1,
+   "echo": 1,
+   "modes": [
+    "night2",
+    "nightmare",
+    "night1"
+   ]
+  },
+  {
+   "id": "sound2",
+   "name": "Sound1",
+   "enabled": true,
+   "file": "Assets/Sound/Sound1.ogg",
+   "volume": 80,
+   "repeat": 1,
+   "gap": 400,
+   "chance": 42,
+   "weight": 1,
+   "pan": "random",
+   "pitch": 1,
+   "lowpass": 0,
+   "echo": 1,
+   "modes": [
+    "night2",
+    "nightmare"
+   ]
+  },
+  {
+   "id": "sound3",
+   "name": "New sound 3",
+   "enabled": true,
+   "file": "Assets/Sound/Sound3.ogg",
+   "volume": 80,
+   "repeat": 1,
+   "gap": 400,
+   "chance": 23,
+   "weight": 1,
+   "pan": "random",
+   "pitch": 1,
+   "lowpass": 1,
+   "echo": 1,
+   "modes": [
+    "nightmare",
+    "night2",
+    "night1"
+   ]
+  },
+  {
+   "id": "sound4",
+   "name": "New sound 4",
+   "enabled": true,
+   "file": "Assets/Sound/Sound4.ogg",
+   "volume": 80,
+   "repeat": 1,
+   "gap": 400,
+   "chance": 13,
+   "weight": 1,
+   "pan": "random",
+   "pitch": 0.5,
+   "lowpass": 1,
+   "echo": 1,
+   "modes": [
+    "night2",
+    "night1",
+    "nightmare"
+   ]
+  }
+ ],
+ "soundsCfg": {
+  "gapMin": 25,
+  "gapMax": 70
+ },
+ "pages": {
+  "menu": {
+   "logoText": "HUNTED THRESHOLD",
+   "logoImage": "Assets/Menu/title.png",
+   "useImage": true,
+   "tag": "",
+   "bg": "Assets/Menu/Bg.png",
+   "music": "Assets/Music/cursed.ogg",
+   "musicVolume": 70,
+   "version": "Wenzel's Project - 0.5v",
+   "hoverSound": "Assets/Sound/click.ogg",
+   "clickSound": "Assets/Sound/keyp3.ogg",
+   "lockedSound": "Assets/Sound/Denied.ogg",
+   "tint": "",
+   "buttons": [
+    {
+     "id": "new",
+     "label": "NEW GAME",
+     "sub": "night 1",
+     "action": "night:night1",
+     "enabled": true,
+     "style": "",
+     "unlockAfter": "",
+     "hoverSound": "",
+     "clickSound": "",
+     "hoverFx": "none"
+    },
+    {
+     "id": "cont",
+     "label": "CONTINUE",
+     "sub": "night 2",
+     "action": "night:night2",
+     "enabled": true,
+     "style": "",
+     "unlockAfter": "night1",
+     "hoverSound": "",
+     "clickSound": "",
+     "hoverFx": "none"
+    },
+    {
+     "id": "nm",
+     "label": "NIGHTMARE",
+     "sub": "",
+     "action": "night:nightmare",
+     "enabled": true,
+     "style": "nm",
+     "unlockAfter": "",
+     "hoverSound": "Assets/Sound/clickcursed.ogg",
+     "clickSound": "Assets/Sound/pressl1.ogg",
+     "hoverFx": "shake"
+    },
+    {
+     "id": "btn1",
+     "label": "CUSTOM NIGHT",
+     "sub": "",
+     "action": "none",
+     "enabled": true,
+     "style": "",
+     "unlockAfter": "nightmare",
+     "hoverSound": "",
+     "clickSound": "",
+     "hoverFx": "none"
+    },
+    {
+     "id": "ach",
+     "label": "ACHIEVEMENTS",
+     "sub": "{ach}",
+     "action": "page:Achievements.html",
+     "enabled": true,
+     "style": "",
+     "unlockAfter": "",
+     "hoverSound": "",
+     "clickSound": "",
+     "hoverFx": "none"
+    },
+    {
+     "id": "set",
+     "label": "SETTINGS",
+     "sub": "",
+     "action": "page:Options.html",
+     "enabled": true,
+     "style": "",
+     "unlockAfter": "",
+     "hoverSound": "",
+     "clickSound": "",
+     "hoverFx": "none"
+    },
+    {
+     "id": "edit",
+     "label": "GAME EDITOR",
+     "sub": "",
+     "action": "page:GameEditor.html",
+     "enabled": true,
+     "style": "dev",
+     "unlockAfter": "",
+     "hoverSound": "",
+     "clickSound": "",
+     "hoverFx": "none"
+    },
+    {
+     "id": "quit",
+     "label": "QUIT",
+     "sub": "",
+     "action": "quit",
+     "enabled": true,
+     "style": "dev",
+     "unlockAfter": "",
+     "hoverSound": "",
+     "clickSound": "",
+     "hoverFx": "none"
+    }
+   ],
+   "fx": {
+    "parallax": true,
+    "breathe": true,
+    "mist": true,
+    "fog": true,
+    "staticVideo": true,
+    "flashes": true,
+    "eyes": false,
+    "blackouts": true,
+    "grain": true,
+    "scanlines": true,
+    "vignette": true,
+    "whispers": true,
+    "logoGlitch": true,
+    "logoGlow": true
+   },
+   "whispers": [
+    "It hunts you",
+    "you are not alone",
+    "Don't look back",
+    "They whisper at night",
+    "Shadows move on their own",
+    "It sees everything",
+    "Silence is your only friend",
+    "The walls have eyes",
+    "Something is smiling in the dark",
+    "Don't let it hear you breathe",
+    "Your reflection is wrong",
+    "Turn around"
+   ]
+  },
+  "splash": {
+   "image": "",
+   "text": "HUNTED THRESHOLD",
+   "hold": 1
+  },
+  "warning": {
+   "title": "WARNING",
+   "subtitle": "This game contains:",
+   "text": "flashing lights, disturbing imagery, loud sounds, jumpscares, and high-frequency audio. If you are sensitive to any of these elements, proceed with caution. (Settings has a \"Reduce flashing\" option.)",
+   "button": "Continue",
+   "bg": "Assets/BgW.png",
+   "music": "Assets/Music/Warned.ogg",
+   "blur": true,
+   "confirmSound": "Assets/Sound/Confirm.ogg"
+  },
+  "note": {
+   "notes": [
+    "It hunts you",
+    "you are not alone",
+    "Don't look back",
+    "They whisper at night",
+    "Shadows move on their own",
+    "Leave while you can",
+    "It sees everything",
+    "Silence is your only friend",
+    "You can't escape",
+    "Turn around",
+    "There is no way out",
+    "The walls have eyes",
+    "Every step you take, it's closer",
+    "Run now",
+    "The darkness is alive",
+    "Faint breathing behind you",
+    "Your heartbeat is not alone",
+    "Turn off the light",
+    "You are not safe",
+    "Listen closely",
+    "Footsteps in the distance",
+    "A figure in the corner",
+    "Time is running out",
+    "Your reflection is wrong",
+    "Don't answer the knock",
+    "They are in the walls",
+    "You were warned",
+    "Something is smiling in the dark",
+    "Don't let it hear you breathe"
+   ],
+   "bg": "Assets/Load/End.png",
+   "typing": true,
+   "sound": "Assets/Sound/danger.ogg"
+  },
+  "load": {
+   "duration": 10,
+   "durationRed": 5,
+   "blur": true,
+   "zoom": true,
+   "glitchRed": true,
+   "staticRed": true,
+   "textDelay": 2,
+   "music": true
+  },
+  "sixam": {
+   "first": "5:59",
+   "second": "6:00",
+   "sound": "",
+   "hold": 10
+  },
+  "credits": {
+   "bg": "Assets/Menu/Bg.png",
+   "music": "",
+   "musicVolume": 100,
+   "speed": 42,
+   "fontSize": 22,
+   "color": "#d9d2c0",
+   "text": "# HUNTED THRESHOLD\n\nA game by Wenzel\n\n# Programming\nWenzel\n\n# Art & Design\nWenzel\n\n# Music & Sound\nWenzel\n\n# Voice Acting\nWenzel\n\n# Special Thanks\nEveryone who played\n\nThank you for playing.",
+   "endTitle": "THE END",
+   "endSub": "",
+   "endMusic": "",
+   "endHold": 6,
+   "buttons": [
+    {
+     "label": "Main menu",
+     "action": "page:Index.html"
+    },
+    {
+     "label": "Quit",
+     "action": "quit"
+    }
+   ]
+  },
+  "gameover": {
+   "video": "Assets/Video/EndGame.mp4",
+   "image": "Assets/Game/ano1.png",
+   "retry": "Try again",
+   "menu": "Main menu",
+   "showBy": false,
+   "sound": "Assets/Sound/Stat.ogg",
+   "delay": 9
+  }
+ },
+ "special": {
+  "emil": {
+   "first": 50,
+   "away": [
+    55,
+    80
+   ],
+   "awayNightmare": [
+    40,
+    65
+   ],
+   "window": 20,
+   "stare": 5,
+   "side": "right",
+   "blurStart": 3.5,
+   "redMax": 0.55
+  }
+ },
+ "anomalies": [
+  {
+   "id": "ano1",
+   "name": "Anomaly 1",
+   "enabled": true,
+   "modes": [
+    "night1",
+    "night2"
+   ],
+   "bg": {
+    "frames": [
+     "Assets/Game/Emil.png"
+    ],
+    "fps": 6
+   },
+   "jumpscare": "jen",
+   "mech": {
+    "hourFrom": 0,
+    "hourTo": 5,
+    "weight": 1,
+    "limit": null,
+    "appear": "blackout",
+    "appearMs": 1000,
+    "behavior": "static",
+    "rate": 4,
+    "scanMult": 1,
+    "sfxAppear": "",
+    "sfxLoop": "",
+    "sfxVol": 80,
+    "effects": [],
+    "shake": false,
+    "cue": "silent",
+    "vanish": "blackout",
+    "snd": {
+     "file": "",
+     "volume": 80,
+     "mode": "once",
+     "pitch": 1,
+     "lowpass": 0,
+     "echo": 0,
+     "distort": 0,
+     "pan": 0
+    }
+   },
+   "x": 0.12
+  },
+  {
+   "id": "ano2",
+   "name": "Anomaly 2",
+   "enabled": true,
+   "modes": [
+    "night1",
+    "night2"
+   ],
+   "bg": {
+    "frames": [
+     "Assets/Game/ano2.png"
+    ],
+    "fps": 6
+   },
+   "jumpscare": "jen",
+   "mech": {
+    "hourFrom": 0,
+    "hourTo": 5,
+    "weight": 1,
+    "limit": null,
+    "appear": "instant",
+    "appearMs": 600,
+    "behavior": "static",
+    "rate": 4,
+    "scanMult": 1,
+    "sfxAppear": "",
+    "sfxLoop": "",
+    "sfxVol": 80,
+    "effects": [],
+    "shake": true,
+    "cue": "boom",
+    "vanish": "instant",
+    "snd": {
+     "file": "",
+     "volume": 80,
+     "mode": "once",
+     "pitch": 1,
+     "lowpass": 0,
+     "echo": 0,
+     "distort": 0,
+     "pan": 0
+    }
+   },
+   "x": 0.17
+  },
+  {
+   "id": "ano3",
+   "name": "Anomaly 3",
+   "enabled": true,
+   "modes": [
+    "night1",
+    "night2"
+   ],
+   "bg": {
+    "frames": [
+     "Assets/Game/ano3.png"
+    ],
+    "fps": 6
+   },
+   "jumpscare": "jen",
+   "mech": {
+    "hourFrom": 0,
+    "hourTo": 5,
+    "weight": 1,
+    "limit": null,
+    "appear": "blackout",
+    "appearMs": 600,
+    "behavior": "static",
+    "rate": 4,
+    "scanMult": 1,
+    "sfxAppear": "",
+    "sfxLoop": "",
+    "sfxVol": 80,
+    "effects": [],
+    "shake": false,
+    "cue": "silent",
+    "vanish": "blackout",
+    "snd": {
+     "file": "",
+     "volume": 80,
+     "mode": "once",
+     "pitch": 1,
+     "lowpass": 0,
+     "echo": 0,
+     "distort": 0,
+     "pan": 0
+    }
+   },
+   "x": 0.69
+  },
+  {
+   "id": "ano4",
+   "name": "Anomaly 4",
+   "enabled": true,
+   "modes": [
+    "night1",
+    "night2"
+   ],
+   "bg": {
+    "frames": [
+     "Assets/Game/ano4.png"
+    ],
+    "fps": 6
+   },
+   "jumpscare": "jen",
+   "mech": {
+    "hourFrom": 0,
+    "hourTo": 5,
+    "weight": 1,
+    "limit": null,
+    "appear": "instant",
+    "appearMs": 600,
+    "behavior": "static",
+    "rate": 4,
+    "scanMult": 1,
+    "sfxAppear": "",
+    "sfxLoop": "",
+    "sfxVol": 80,
+    "effects": []
+   },
+   "x": 0.45
+  },
+  {
+   "id": "ano5",
+   "name": "Anomaly 5",
+   "enabled": true,
+   "modes": [
+    "night1",
+    "night2"
+   ],
+   "bg": {
+    "frames": [
+     "Assets/Game/ano5.png"
+    ],
+    "fps": 6
+   },
+   "jumpscare": "jen",
+   "mech": {
+    "hourFrom": 0,
+    "hourTo": 5,
+    "weight": 1,
+    "limit": null,
+    "appear": "instant",
+    "appearMs": 600,
+    "behavior": "static",
+    "rate": 4,
+    "scanMult": 1,
+    "sfxAppear": "",
+    "sfxLoop": "",
+    "sfxVol": 80,
+    "effects": []
+   },
+   "x": 0.6
+  },
+  {
+   "id": "ano6",
+   "name": "Anomaly 6",
+   "enabled": true,
+   "modes": [
+    "night1",
+    "night2"
+   ],
+   "bg": {
+    "frames": [
+     "Assets/Game/ano6.png"
+    ],
+    "fps": 6
+   },
+   "jumpscare": "",
+   "mech": {
+    "hourFrom": 0,
+    "hourTo": 5,
+    "weight": 1,
+    "limit": null,
+    "appear": "instant",
+    "appearMs": 600,
+    "behavior": "static",
+    "rate": 4,
+    "scanMult": 1,
+    "sfxAppear": "",
+    "sfxLoop": "",
+    "sfxVol": 80,
+    "effects": []
+   },
+   "x": 0.26
+  },
+  {
+   "id": "ano7",
+   "name": "Anomaly 7",
+   "enabled": true,
+   "modes": [
+    "night1",
+    "night2"
+   ],
+   "bg": {
+    "frames": [
+     "Assets/Game/ano7.png"
+    ],
+    "fps": 6
+   },
+   "jumpscare": "jen",
+   "mech": {
+    "hourFrom": 0,
+    "hourTo": 5,
+    "weight": 1,
+    "limit": null,
+    "appear": "instant",
+    "appearMs": 600,
+    "behavior": "static",
+    "rate": 4,
+    "scanMult": 1,
+    "sfxAppear": "",
+    "sfxLoop": "",
+    "sfxVol": 80,
+    "effects": []
+   },
+   "x": 0.5
+  },
+  {
+   "id": "ano8",
+   "name": "Anomaly 8",
+   "enabled": true,
+   "modes": [
+    "night1",
+    "night2"
+   ],
+   "bg": {
+    "frames": [
+     "Assets/Game/ano8.png"
+    ],
+    "fps": 6
+   },
+   "jumpscare": "jen",
+   "mech": {
+    "hourFrom": 0,
+    "hourTo": 5,
+    "weight": 1,
+    "limit": null,
+    "appear": "instant",
+    "appearMs": 600,
+    "behavior": "static",
+    "rate": 4,
+    "scanMult": 1,
+    "sfxAppear": "",
+    "sfxLoop": "",
+    "sfxVol": 80,
+    "effects": []
+   },
+   "x": 0.74
+  },
+  {
+   "id": "ano9",
+   "name": "Anomaly 9",
+   "enabled": true,
+   "modes": [
+    "night1",
+    "night2"
+   ],
+   "bg": {
+    "frames": [
+     "Assets/Game/ano9.png"
+    ],
+    "fps": 6
+   },
+   "jumpscare": "jen",
+   "mech": {
+    "hourFrom": 0,
+    "hourTo": 5,
+    "weight": 1,
+    "limit": null,
+    "appear": "instant",
+    "appearMs": 600,
+    "behavior": "static",
+    "rate": 4,
+    "scanMult": 1,
+    "sfxAppear": "",
+    "sfxLoop": "",
+    "sfxVol": 80,
+    "effects": []
+   },
+   "x": 0.44
+  },
+  {
+   "id": "ano10",
+   "name": "Anomaly 10",
+   "enabled": true,
+   "modes": [
+    "night1",
+    "night2"
+   ],
+   "bg": {
+    "frames": [
+     "Assets/Game/ano10.png"
+    ],
+    "fps": 6
+   },
+   "jumpscare": "jen",
+   "mech": {
+    "hourFrom": 0,
+    "hourTo": 5,
+    "weight": 1,
+    "limit": null,
+    "appear": "instant",
+    "appearMs": 600,
+    "behavior": "static",
+    "rate": 4,
+    "scanMult": 1,
+    "sfxAppear": "",
+    "sfxLoop": "",
+    "sfxVol": 80,
+    "effects": []
+   },
+   "x": 0.4
+  },
+  {
+   "id": "ano11",
+   "name": "Anomaly 11",
+   "enabled": true,
+   "modes": [
+    "night1",
+    "night2"
+   ],
+   "bg": {
+    "frames": [
+     "Assets/Game/ano11.png"
+    ],
+    "fps": 6
+   },
+   "jumpscare": "jumpscare1",
+   "mech": {
+    "hourFrom": 0,
+    "hourTo": 5,
+    "weight": 1,
+    "limit": null,
+    "appear": "instant",
+    "appearMs": 600,
+    "behavior": "static",
+    "rate": 4,
+    "scanMult": 1,
+    "sfxAppear": "",
+    "sfxLoop": "",
+    "sfxVol": 80,
+    "effects": []
+   },
+   "x": 0.95
+  },
+  {
+   "id": "nano1",
+   "name": "Nightmare 1",
+   "enabled": true,
+   "modes": [
+    "nightmare"
+   ],
+   "bg": {
+    "frames": [
+     "Assets/Game/nightmare/Ano1.png"
+    ],
+    "fps": 6
+   },
+   "jumpscare": "jen",
+   "mech": {
+    "hourFrom": 0,
+    "hourTo": 5,
+    "weight": 1,
+    "limit": null,
+    "appear": "glitch",
+    "appearMs": 500,
+    "behavior": "static",
+    "rate": 4,
+    "scanMult": 1,
+    "sfxAppear": "",
+    "sfxLoop": "",
+    "sfxVol": 80,
+    "effects": []
+   },
+   "x": 0.12
+  },
+  {
+   "id": "nano2",
+   "name": "Nightmare 2",
+   "enabled": true,
+   "modes": [
+    "nightmare"
+   ],
+   "bg": {
+    "frames": [
+     "Assets/Game/nightmare/Ano2.png"
+    ],
+    "fps": 6
+   },
+   "jumpscare": "galan",
+   "mech": {
+    "hourFrom": 0,
+    "hourTo": 5,
+    "weight": 1,
+    "limit": null,
+    "appear": "glitch",
+    "appearMs": 500,
+    "behavior": "static",
+    "rate": 4,
+    "scanMult": 1,
+    "sfxAppear": "",
+    "sfxLoop": "",
+    "sfxVol": 80,
+    "effects": []
+   },
+   "x": 0.17
+  },
+  {
+   "id": "nano3",
+   "name": "Nightmare 3",
+   "enabled": true,
+   "modes": [
+    "nightmare"
+   ],
+   "bg": {
+    "frames": [
+     "Assets/Game/nightmare/Ano3.png"
+    ],
+    "fps": 6
+   },
+   "jumpscare": "galan",
+   "mech": {
+    "hourFrom": 0,
+    "hourTo": 5,
+    "weight": 1,
+    "limit": null,
+    "appear": "glitch",
+    "appearMs": 500,
+    "behavior": "static",
+    "rate": 4,
+    "scanMult": 1,
+    "sfxAppear": "",
+    "sfxLoop": "",
+    "sfxVol": 80,
+    "effects": []
+   },
+   "x": 0.69
+  },
+  {
+   "id": "nano4",
+   "name": "Nightmare 4",
+   "enabled": true,
+   "modes": [
+    "nightmare"
+   ],
+   "bg": {
+    "frames": [
+     "Assets/Game/nightmare/Ano4.png"
+    ],
+    "fps": 6
+   },
+   "jumpscare": "galan",
+   "mech": {
+    "hourFrom": 0,
+    "hourTo": 5,
+    "weight": 1,
+    "limit": null,
+    "appear": "glitch",
+    "appearMs": 500,
+    "behavior": "static",
+    "rate": 4,
+    "scanMult": 1,
+    "sfxAppear": "",
+    "sfxLoop": "",
+    "sfxVol": 80,
+    "effects": []
+   },
+   "x": 0.45
+  },
+  {
+   "id": "nano5",
+   "name": "Nightmare 5",
+   "enabled": true,
+   "modes": [
+    "nightmare"
+   ],
+   "bg": {
+    "frames": [
+     "Assets/Game/nightmare/Ano5.png"
+    ],
+    "fps": 6
+   },
+   "jumpscare": "galan",
+   "mech": {
+    "hourFrom": 0,
+    "hourTo": 5,
+    "weight": 1,
+    "limit": null,
+    "appear": "glitch",
+    "appearMs": 500,
+    "behavior": "static",
+    "rate": 4,
+    "scanMult": 1,
+    "sfxAppear": "",
+    "sfxLoop": "",
+    "sfxVol": 80,
+    "effects": []
+   },
+   "x": 0.6
+  },
+  {
+   "id": "nano6",
+   "name": "Nightmare 6",
+   "enabled": true,
+   "modes": [
+    "nightmare"
+   ],
+   "bg": {
+    "frames": [
+     "Assets/Game/nightmare/Ano6.png"
+    ],
+    "fps": 6
+   },
+   "jumpscare": "galan",
+   "mech": {
+    "hourFrom": 0,
+    "hourTo": 5,
+    "weight": 1,
+    "limit": null,
+    "appear": "glitch",
+    "appearMs": 500,
+    "behavior": "static",
+    "rate": 4,
+    "scanMult": 1,
+    "sfxAppear": "",
+    "sfxLoop": "",
+    "sfxVol": 80,
+    "effects": []
+   },
+   "x": 0.26
+  },
+  {
+   "id": "nano7",
+   "name": "Nightmare 7",
+   "enabled": true,
+   "modes": [
+    "nightmare"
+   ],
+   "bg": {
+    "frames": [
+     "Assets/Game/nightmare/Ano7.png"
+    ],
+    "fps": 6
+   },
+   "jumpscare": "galan",
+   "mech": {
+    "hourFrom": 0,
+    "hourTo": 5,
+    "weight": 1,
+    "limit": null,
+    "appear": "glitch",
+    "appearMs": 500,
+    "behavior": "static",
+    "rate": 4,
+    "scanMult": 1,
+    "sfxAppear": "",
+    "sfxLoop": "",
+    "sfxVol": 80,
+    "effects": []
+   },
+   "x": 0.5
+  },
+  {
+   "id": "nano8",
+   "name": "Nightmare 8",
+   "enabled": true,
+   "modes": [
+    "nightmare"
+   ],
+   "bg": {
+    "frames": [
+     "Assets/Game/nightmare/Ano8.png"
+    ],
+    "fps": 6
+   },
+   "jumpscare": "galan",
+   "mech": {
+    "hourFrom": 0,
+    "hourTo": 5,
+    "weight": 1,
+    "limit": null,
+    "appear": "glitch",
+    "appearMs": 500,
+    "behavior": "static",
+    "rate": 4,
+    "scanMult": 1,
+    "sfxAppear": "",
+    "sfxLoop": "",
+    "sfxVol": 80,
+    "effects": []
+   },
+   "x": 0.74
+  },
+  {
+   "id": "nano9",
+   "name": "Nightmare 9",
+   "enabled": true,
+   "modes": [
+    "nightmare"
+   ],
+   "bg": {
+    "frames": [
+     "Assets/Game/nightmare/Ano9.png"
+    ],
+    "fps": 6
+   },
+   "jumpscare": "galan",
+   "mech": {
+    "hourFrom": 0,
+    "hourTo": 5,
+    "weight": 1,
+    "limit": null,
+    "appear": "glitch",
+    "appearMs": 500,
+    "behavior": "static",
+    "rate": 4,
+    "scanMult": 1,
+    "sfxAppear": "",
+    "sfxLoop": "",
+    "sfxVol": 80,
+    "effects": []
+   },
+   "x": 0.44
+  },
+  {
+   "id": "nano10",
+   "name": "Nightmare 10",
+   "enabled": true,
+   "modes": [
+    "nightmare"
+   ],
+   "bg": {
+    "frames": [
+     "Assets/Game/nightmare/Ano10.png"
+    ],
+    "fps": 6
+   },
+   "jumpscare": "galan",
+   "mech": {
+    "hourFrom": 0,
+    "hourTo": 5,
+    "weight": 1,
+    "limit": null,
+    "appear": "glitch",
+    "appearMs": 500,
+    "behavior": "static",
+    "rate": 4,
+    "scanMult": 1,
+    "sfxAppear": "",
+    "sfxLoop": "",
+    "sfxVol": 80,
+    "effects": []
+   },
+   "x": 0.4
+  },
+  {
+   "id": "nano11",
+   "name": "Nightmare 11",
+   "enabled": true,
+   "modes": [
+    "nightmare"
+   ],
+   "bg": {
+    "frames": [
+     "Assets/Game/nightmare/Ano11.png"
+    ],
+    "fps": 6
+   },
+   "jumpscare": "emil",
+   "mech": {
+    "hourFrom": 0,
+    "hourTo": 5,
+    "weight": 1,
+    "limit": null,
+    "appear": "glitch",
+    "appearMs": 500,
+    "behavior": "static",
+    "rate": 4,
+    "scanMult": 1,
+    "sfxAppear": "",
+    "sfxLoop": "",
+    "sfxVol": 80,
+    "effects": []
+   },
+   "x": 0.95
+  },
+  {
+   "id": "anomaly1",
+   "name": "New anomaly 23",
+   "enabled": true,
+   "modes": [
+    "night1",
+    "night2"
+   ],
+   "bg": {
+    "frames": [
+     "Assets/Game/Emil.png"
+    ],
+    "fps": 6
+   },
+   "jumpscare": "jumpscare1",
+   "mech": {
+    "hourFrom": 0,
+    "hourTo": 5,
+    "weight": 1,
+    "limit": null,
+    "appear": "instant",
+    "appearMs": 600,
+    "behavior": "static",
+    "rate": 4,
+    "scanMult": 1,
+    "sfxAppear": "",
+    "sfxLoop": "",
+    "sfxVol": 80,
+    "effects": []
+   },
+   "x": 0.12
+  },
+  {
+   "id": "emil",
+   "name": "Emil",
+   "special": "emil",
+   "enabled": true,
+   "x": 0.95,
+   "modes": [
+    "night1",
+    "night2",
+    "nightmare"
+   ],
+   "bg": {
+    "frames": [
+     "Assets/Game/Emil.png"
+    ],
+    "fps": 0
+   },
+   "jumpscare": "emil",
+   "mech": {
+    "hourFrom": 0,
+    "hourTo": 5,
+    "weight": 1,
+    "limit": null,
+    "appear": "blackout",
+    "appearMs": 1000,
+    "behavior": "static",
+    "rate": 4,
+    "scanMult": 1,
+    "sfxAppear": "",
+    "sfxLoop": "",
+    "sfxVol": 80,
+    "effects": [],
+    "shake": false,
+    "cue": "silent",
+    "vanish": "instant",
+    "snd": {
+     "file": "Assets/Sound/Emil/chant.ogg",
+     "volume": 45,
+     "mode": "once",
+     "pitch": 0.5,
+     "lowpass": 1,
+     "echo": 1,
+     "distort": 1,
+     "pan": 1
+    }
+   }
+  },
+  {
+   "id": "anomaly2",
+   "name": "lyra",
+   "enabled": true,
+   "x": 0.5,
+   "modes": [
+    "night2"
+   ],
+   "bg": {
+    "frames": [
+     "Assets/Game/deadlyra.png"
+    ],
+    "fps": 6
+   },
+   "jumpscare": "jen",
+   "mech": {
+    "hourFrom": 0,
+    "hourTo": 5,
+    "weight": 1,
+    "limit": null,
+    "appear": "blackout",
+    "appearMs": 600,
+    "behavior": "static",
+    "rate": 4,
+    "scanMult": 1,
+    "sfxAppear": "",
+    "sfxLoop": "",
+    "sfxVol": 80,
+    "effects": [],
+    "shake": false,
+    "cue": "silent",
+    "vanish": "blackout",
+    "snd": {
+     "file": "",
+     "volume": 80,
+     "mode": "once",
+     "pitch": 1,
+     "lowpass": 0,
+     "echo": 0,
+     "distort": 0,
+     "pan": 0
+    }
+   }
+  }
+ ],
+ "jumpscares": [
+  {
+   "id": "jen",
+   "name": "Jen",
+   "fps": 30,
+   "x": 0,
+   "y": 0,
+   "s": 1,
+   "entry": "cut",
+   "holdMs": 1000,
+   "loops": 1,
+   "frames": [
+    {
+     "file": "Assets/JumpS/Jen/1.png",
+     "x": 0,
+     "y": 0,
+     "s": 1,
+     "on": true
+    },
+    {
+     "file": "Assets/JumpS/Jen/2.png",
+     "x": 0,
+     "y": 0,
+     "s": 1,
+     "on": true
+    },
+    {
+     "file": "Assets/JumpS/Jen/3.png",
+     "x": 0,
+     "y": 0,
+     "s": 1,
+     "on": true
+    },
+    {
+     "file": "Assets/JumpS/Jen/4.png",
+     "x": 0,
+     "y": 0,
+     "s": 1,
+     "on": true
+    },
+    {
+     "file": "Assets/JumpS/Jen/5.png",
+     "x": 0,
+     "y": 0,
+     "s": 1,
+     "on": true
+    },
+    {
+     "file": "Assets/JumpS/Jen/6.png",
+     "x": 0,
+     "y": 0,
+     "s": 1,
+     "on": true
+    },
+    {
+     "file": "Assets/JumpS/Jen/7.png",
+     "x": 0,
+     "y": 0,
+     "s": 1,
+     "on": true
+    },
+    {
+     "file": "Assets/JumpS/Jen/8.png",
+     "x": 0,
+     "y": 0,
+     "s": 1,
+     "on": true
+    },
+    {
+     "file": "Assets/JumpS/Jen/9.png",
+     "x": 0,
+     "y": 0,
+     "s": 1,
+     "on": true
+    },
+    {
+     "file": "Assets/JumpS/Jen/10.png",
+     "x": 0,
+     "y": 0,
+     "s": 1,
+     "on": true
+    },
+    {
+     "file": "Assets/JumpS/Jen/11.png",
+     "x": 0,
+     "y": 0,
+     "s": 1,
+     "on": true
+    },
+    {
+     "file": "Assets/JumpS/Jen/12.png",
+     "x": -3,
+     "y": 14,
+     "s": 1.04,
+     "on": true
+    },
+    {
+     "file": "Assets/JumpS/Jen/13.png",
+     "x": -7,
+     "y": 74,
+     "s": 1.125,
+     "on": true
+    },
+    {
+     "file": "Assets/JumpS/Jen/14.png",
+     "x": -21,
+     "y": 51,
+     "s": 1.082,
+     "on": true
+    },
+    {
+     "file": "Assets/JumpS/Jen/15.png",
+     "x": 0,
+     "y": 0,
+     "s": 1,
+     "on": false
+    },
+    {
+     "file": "Assets/JumpS/Jen/16.png",
+     "x": 0,
+     "y": 0,
+     "s": 1,
+     "on": false
+    }
+   ],
+   "filter": {
+    "from": 1,
+    "to": 13,
+    "step": 1,
+    "mode": "forward"
+   },
+   "audio": {
+    "files": [
+     "Assets/Sound/JumpS/1.ogg"
+    ],
+    "pick": "sequence",
+    "volume": 100,
+    "letFinish": true
+   },
+   "redBg": {
+    "on": false,
+    "color": "#b00000",
+    "opacity": 0.55,
+    "mode": "pulse"
+   },
+   "effects": []
+  },
+  {
+   "id": "galan",
+   "name": "Galan",
+   "fps": 15,
+   "x": 0,
+   "y": 0,
+   "s": 1,
+   "entry": "cut",
+   "holdMs": 500,
+   "loops": 1,
+   "frames": [
+    {
+     "file": "Assets/JumpS/Galan/1.png",
+     "x": 0,
+     "y": 0,
+     "s": 1,
+     "on": true
+    },
+    {
+     "file": "Assets/JumpS/Galan/2.png",
+     "x": 0,
+     "y": 0,
+     "s": 1,
+     "on": true
+    },
+    {
+     "file": "Assets/JumpS/Galan/3.png",
+     "x": 0,
+     "y": 0,
+     "s": 1,
+     "on": true
+    },
+    {
+     "file": "Assets/JumpS/Galan/4.png",
+     "x": 0,
+     "y": 0,
+     "s": 1,
+     "on": true
+    },
+    {
+     "file": "Assets/JumpS/Galan/5.png",
+     "x": 0,
+     "y": 0,
+     "s": 1,
+     "on": true
+    },
+    {
+     "file": "Assets/JumpS/Galan/6.png",
+     "x": 0,
+     "y": 0,
+     "s": 1,
+     "on": true
+    },
+    {
+     "file": "Assets/JumpS/Galan/7.png",
+     "x": 0,
+     "y": 0,
+     "s": 1,
+     "on": true
+    },
+    {
+     "file": "Assets/JumpS/Galan/8.png",
+     "x": 0,
+     "y": 0,
+     "s": 1,
+     "on": true
+    },
+    {
+     "file": "Assets/JumpS/Galan/9.png",
+     "x": 0,
+     "y": 0,
+     "s": 1,
+     "on": true
+    },
+    {
+     "file": "Assets/JumpS/Galan/10.png",
+     "x": 0,
+     "y": 0,
+     "s": 1,
+     "on": true
+    },
+    {
+     "file": "Assets/JumpS/Galan/11.png",
+     "x": 0,
+     "y": 0,
+     "s": 1,
+     "on": true
+    },
+    {
+     "file": "Assets/JumpS/Galan/12.png",
+     "x": 0,
+     "y": 0,
+     "s": 1,
+     "on": true
+    },
+    {
+     "file": "Assets/JumpS/Galan/13.png",
+     "x": 0,
+     "y": 0,
+     "s": 1,
+     "on": true
+    },
+    {
+     "file": "Assets/JumpS/Galan/14.png",
+     "x": 0,
+     "y": 0,
+     "s": 1,
+     "on": true
+    },
+    {
+     "file": "Assets/JumpS/Galan/15.png",
+     "x": 0,
+     "y": 0,
+     "s": 1,
+     "on": true
+    },
+    {
+     "file": "Assets/JumpS/Galan/16.png",
+     "x": 0,
+     "y": 0,
+     "s": 1,
+     "on": true
+    }
+   ],
+   "filter": {
+    "from": 1,
+    "to": 16,
+    "step": 1,
+    "mode": "forward"
+   },
+   "audio": {
+    "files": [
+     "Assets/Sound/JumpS/1.ogg",
+     "Assets/Sound/JumpS/2.ogg",
+     "Assets/Sound/JumpS/3.ogg",
+     "Assets/Sound/JumpS/4.ogg",
+     "Assets/Sound/JumpS/5.ogg"
+    ],
+    "pick": "random",
+    "volume": 100
+   },
+   "redBg": {
+    "on": true,
+    "color": "#b00000",
+    "opacity": 0.55,
+    "mode": "pulse"
+   },
+   "effects": [
+    {
+     "type": "glitch",
+     "i": 1,
+     "dur": 0
+    },
+    {
+     "type": "shake",
+     "i": 1,
+     "dur": 0
+    }
+   ]
+  },
+  {
+   "id": "jumpscare1",
+   "name": "Emil",
+   "fps": 15,
+   "x": 0,
+   "y": 0,
+   "s": 1,
+   "entry": "cut",
+   "holdMs": 1000,
+   "loops": 1,
+   "frames": [
+    {
+     "file": "Assets/JumpS/emil/1.png",
+     "x": 0,
+     "y": 0,
+     "s": 1.026,
+     "on": true
+    },
+    {
+     "file": "Assets/JumpS/emil/2.png",
+     "x": 0,
+     "y": 0,
+     "s": 1,
+     "on": true
+    },
+    {
+     "file": "Assets/JumpS/emil/3.png",
+     "x": 0,
+     "y": 0,
+     "s": 1,
+     "on": true
+    },
+    {
+     "file": "Assets/JumpS/emil/3.png",
+     "x": 0,
+     "y": 0,
+     "s": 1,
+     "on": true
+    },
+    {
+     "file": "Assets/JumpS/emil/4.png",
+     "x": 0,
+     "y": 0,
+     "s": 1,
+     "on": true
+    },
+    {
+     "file": "Assets/JumpS/emil/6.png",
+     "x": 0,
+     "y": 0,
+     "s": 1,
+     "on": true
+    },
+    {
+     "file": "Assets/JumpS/emil/7.png",
+     "x": 0,
+     "y": 0,
+     "s": 1,
+     "on": true
+    },
+    {
+     "file": "Assets/JumpS/emil/8.png",
+     "x": 0,
+     "y": 0,
+     "s": 1,
+     "on": true
+    },
+    {
+     "file": "Assets/JumpS/emil/9.png",
+     "x": 0,
+     "y": 0,
+     "s": 1,
+     "on": true
+    }
+   ],
+   "filter": {
+    "from": 1,
+    "to": 9,
+    "step": 1,
+    "mode": "forward"
+   },
+   "audio": {
+    "files": [
+     "Assets/Sound/JumpS/emil.ogg"
+    ],
+    "pick": "random",
+    "volume": 100,
+    "letFinish": true
+   },
+   "redBg": {
+    "on": false,
+    "color": "#b00000",
+    "opacity": 0.55,
+    "mode": "pulse"
+   },
+   "effects": []
+  },
+  {
+   "id": "emil",
+   "name": "Emil (harmless)",
+   "fps": 16,
+   "x": 0,
+   "y": 0,
+   "s": 1,
+   "entry": "cut",
+   "holdMs": 500,
+   "fadeMs": 1000,
+   "loops": 1,
+   "frames": [
+    {
+     "file": "Assets/JumpS/emil/1.png",
+     "x": 0,
+     "y": 1,
+     "s": 0.997,
+     "on": true
+    },
+    {
+     "file": "Assets/JumpS/emil/2.png",
+     "x": 0,
+     "y": 0,
+     "s": 1,
+     "on": true
+    },
+    {
+     "file": "Assets/JumpS/emil/3.png",
+     "x": 0,
+     "y": 0,
+     "s": 1,
+     "on": true
+    },
+    {
+     "file": "Assets/JumpS/emil/4.png",
+     "x": 0,
+     "y": 0,
+     "s": 1,
+     "on": true
+    },
+    {
+     "file": "Assets/JumpS/emil/5.png",
+     "x": 0,
+     "y": 0,
+     "s": 1,
+     "on": true
+    },
+    {
+     "file": "Assets/JumpS/emil/6.png",
+     "x": -1,
+     "y": -1,
+     "s": 1.04,
+     "on": true
+    },
+    {
+     "file": "Assets/JumpS/emil/7.png",
+     "x": 0,
+     "y": 0,
+     "s": 1.081,
+     "on": true
+    },
+    {
+     "file": "Assets/JumpS/emil/8.png",
+     "x": 0,
+     "y": 0,
+     "s": 1,
+     "on": true
+    },
+    {
+     "file": "Assets/JumpS/emil/9.png",
+     "x": 0,
+     "y": 0,
+     "s": 1,
+     "on": true
+    }
+   ],
+   "filter": {
+    "from": 1,
+    "to": 9,
+    "step": 1,
+    "mode": "forward"
+   },
+   "audio": {
+    "files": [
+     "Assets/Sound/JumpS/emil.ogg"
+    ],
+    "pick": "random",
+    "volume": 100,
+    "letFinish": true
+   },
+   "redBg": {
+    "on": false,
+    "color": "#8a0000",
+    "opacity": 1,
+    "mode": "radial"
+   },
+   "effects": []
+  }
+ ],
+ "nights": {
+  "night1": {
+   "theme": "normal",
+   "bg": "Assets/Game/None.png",
+   "notebook": "Assets/Game/Items/Notebook.png",
+   "cassetteImg": "Assets/Game/Items/CassetPlayer.png",
+   "limit": [
+    10,
+    15
+   ],
+   "blood": "",
+   "vig": "",
+   "blind": "",
+   "battery": {
+    "drainMs": 1000,
+    "rechargeMs": 5000
+   },
+   "scan": {
+    "min": 1000,
+    "max": 1500,
+    "detect": 2000,
+    "clear": 3000
+   },
+   "cassette": {
+    "on": true,
+    "fail": 0.3,
+    "cooldown": 5000
+   },
+   "radar": {
+    "wave": 1300,
+    "show": 3500,
+    "near": 20,
+    "mid": 60
+   },
+   "spam": {
+    "window": 30000,
+    "chance": [
+     0,
+     0.25,
+     0.6,
+     1
+    ],
+    "fix": 5
+   },
+   "cooldown": [
+    5,
+    10
+   ],
+   "guarantee": 150,
+   "script": {
+    "enabled": false,
+    "random": false,
+    "endTo": "6am",
+    "endChoices": [
+     {
+      "label": "Main menu",
+      "action": "page:Index.html"
+     },
+     {
+      "label": "Credits",
+      "action": "page:Credits.html"
+     }
+    ],
+    "events": []
+   },
+   "fx": {
+    "flicker": 0.7,
+    "camera": 1.1,
+    "motionBlur": 0.5,
+    "glitch": 0,
+    "fisheye": 0.25
+   },
+   "next": "night2",
+   "name": "Night 1",
+   "title": "Monday",
+   "subtitle": "\"The first fallen\"",
+   "loadImg": "Assets/Load/Act1.png",
+   "loadMusic": "Assets/Music/Act1.ogg",
+   "music": "Assets/Sound/amb1.ogg",
+   "duration": 293.09,
+   "hourChance": [
+    0,
+    0,
+    0.003,
+    0.006,
+    0.01,
+    0.014
+   ]
+  },
+  "night2": {
+   "theme": "normal",
+   "bg": "Assets/Game/None.png",
+   "notebook": "Assets/Game/Items/Notebook.png",
+   "cassetteImg": "Assets/Game/Items/CassetPlayer.png",
+   "limit": [
+    5,
+    10
+   ],
+   "blood": "",
+   "vig": "",
+   "blind": "",
+   "battery": {
+    "drainMs": 500,
+    "rechargeMs": 5000
+   },
+   "scan": {
+    "min": 3000,
+    "max": 5000,
+    "detect": 3000,
+    "clear": 3000
+   },
+   "cassette": {
+    "on": true,
+    "fail": 0.3,
+    "cooldown": 5000
+   },
+   "radar": {
+    "wave": 1300,
+    "show": 3500,
+    "near": 20,
+    "mid": 60
+   },
+   "spam": {
+    "window": 30000,
+    "chance": [
+     0,
+     0.25,
+     0.6,
+     1
+    ],
+    "fix": 5
+   },
+   "cooldown": [
+    5,
+    10
+   ],
+   "guarantee": 150,
+   "script": {
+    "enabled": false,
+    "random": false,
+    "endTo": "6am",
+    "endChoices": [
+     {
+      "label": "Main menu",
+      "action": "page:Index.html"
+     },
+     {
+      "label": "Credits",
+      "action": "page:Credits.html"
+     }
+    ],
+    "events": []
+   },
+   "fx": {
+    "camera": 1.2,
+    "motionBlur": 0.5,
+    "glitch": 0.15,
+    "fisheye": 0.3,
+    "flicker": 1.7
+   },
+   "next": "",
+   "name": "Night 2",
+   "title": "Tuesday",
+   "subtitle": "\"The beginning\"",
+   "loadImg": "Assets/Load/Act2.png",
+   "loadMusic": "Assets/Music/Act2.ogg",
+   "music": "Assets/Sound/amb1.ogg",
+   "duration": 293.09,
+   "hourChance": [
+    0,
+    0.005,
+    0.01,
+    0.03,
+    0.06,
+    0.15
+   ]
+  },
+  "nightmare": {
+   "theme": "red",
+   "bg": "Assets/Game/nightmare/None.png",
+   "notebook": "Assets/Game/Items/RedNotebook.png",
+   "cassetteImg": "Assets/Game/Items/CassetPlayer.png",
+   "limit": [
+    10,
+    15
+   ],
+   "blood": "Assets/Game/nightmare/BloodOverlay.png",
+   "vig": "Assets/Game/nightmare/VigOverlay.png",
+   "blind": "Assets/Game/nightmare/Blind.png",
+   "battery": {
+    "drainMs": 1000,
+    "rechargeMs": 2000
+   },
+   "scan": {
+    "min": 500,
+    "max": 1000,
+    "detect": 2000,
+    "clear": 3000
+   },
+   "cassette": {
+    "on": false,
+    "fail": 0.3,
+    "cooldown": 5000
+   },
+   "radar": {
+    "wave": 1300,
+    "show": 3500,
+    "near": 20,
+    "mid": 60
+   },
+   "spam": {
+    "window": 30000,
+    "chance": [
+     0,
+     0.25,
+     0.6,
+     1
+    ],
+    "fix": 5
+   },
+   "cooldown": [
+    5,
+    10
+   ],
+   "guarantee": 150,
+   "script": {
+    "enabled": true,
+    "random": false,
+    "endTo": "credits",
+    "endChoices": [
+     {
+      "label": "Main menu",
+      "action": "page:Index.html"
+     },
+     {
+      "label": "Credits",
+      "action": "page:Credits.html"
+     }
+    ],
+    "events": [
+     {
+      "t": 0,
+      "type": "achievement",
+      "id": "custom_1"
+     },
+     {
+      "t": 1,
+      "type": "call",
+      "id": "call3"
+     },
+     {
+      "t": 7.7,
+      "type": "blackout",
+      "ms": 100000,
+      "flicker": false
+     },
+     {
+      "t": 8.4,
+      "type": "jumpscare",
+      "jumpscare": "jen",
+      "die": false
+     },
+     {
+      "t": 9.9,
+      "type": "end"
+     }
+    ]
+   },
+   "fx": {
+    "camera": 3,
+    "motionBlur": 3,
+    "glitch": 3,
+    "fisheye": 0.4,
+    "flicker": 3
+   },
+   "next": "",
+   "name": "Nightmare",
+   "title": "???",
+   "subtitle": "\"Preparing your destination.\"",
+   "loadImg": "Assets/Bgs/Load.png",
+   "loadMusic": "",
+   "music": "Assets/Music/RedNight/ThefinalNight.ogg",
+   "duration": 10,
+   "hourChance": [
+    0,
+    0.0005,
+    0.01,
+    0.03,
+    0.05,
+    1
+   ]
+  }
+ }
+}

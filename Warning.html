@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><link rel="stylesheet" href="shell.css"><script src="gamedata.js"></script><script src="shell.js"></script><title>Hunted Threshold - Warning</title>
+<style>.bg{position:absolute;inset:0;background:url('Assets/BgW.png') center/cover no-repeat;filter:blur(10px);animation:fi 2s ease-out,cb 5s forwards,zi 10s linear forwards}
+.lowgfx .bg{filter:none}
+.wc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:2}
+h1{font-size:96px;color:red;margin:0;animation:sh .08s infinite alternate,gw .5s infinite alternate}h2{font-size:32px;margin:6px}
+p{font-size:19px;max-width:700px;margin:18px auto;line-height:1.1}
+button{margin-top:20px;padding:10px 24px;font:24px "Courier New",monospace;color:#fff;background:none;border:2px solid #fff;cursor:pointer;transition:.3s}
+button:hover{box-shadow:0 0 14px #fff}.stage{animation:fi 2s ease-out}.stage.fo{animation:fo 2s forwards}
+@keyframes fi{from{opacity:0}to{opacity:1}}@keyframes fo{to{opacity:0}}@keyframes sh{from{transform:translateX(-2px)}to{transform:translateX(2px)}}
+@keyframes gw{from{text-shadow:0 0 5px red}to{text-shadow:0 0 20px red}}@keyframes cb{to{filter:blur(5px)}}@keyframes zi{from{transform:scale(.8)}to{transform:scale(1)}}</style></head>
+<body><div class="stage" id="stage"><div class="bg"></div>
+<div class="wc"><h1>⚠ WARNING ⚠</h1><h2>This game contains:</h2><p>flashing lights, disturbing imagery, loud sounds, jumpscares, and high-frequency audio. If you are sensitive to any of these elements, proceed with caution. (Settings has a "Reduce flashing" option.)</p><button id="c">Continue</button></div></div>
+<script>const P=HTData.load().pages.warning,$=id=>document.getElementById(id);document.querySelector('.wc h1').textContent='\u26A0 '+P.title+' \u26A0';document.querySelector('.wc h2').textContent=P.subtitle;document.querySelector('.wc p').textContent=P.text;$('c').textContent=P.button;document.querySelector('.bg').style.backgroundImage="url('"+P.bg+"')";if(!P.blur)document.querySelector('.bg').style.filter='none';
+if(P.music)HT.audio(P.music,'music',{loop:true});
+document.getElementById('c').onclick=()=>{if(P.confirmSound)HT.audio(P.confirmSound,'sfx');document.getElementById('stage').classList.add('fo');setTimeout(()=>HT.go('Note.html',100),1900)}</script></body></html>

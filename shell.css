@@ -1,0 +1,11 @@
+html,body{margin:0;width:100%;height:100%;background:#000;overflow:hidden;color:#e8e2d0;font-family:"Courier New",Courier,monospace;-webkit-user-select:none;user-select:none}
+img{-webkit-user-drag:none}
+body{position:fixed;left:0;top:0}
+input,select,textarea{-webkit-user-select:text;user-select:text}
+html.hp-low body{width:var(--hpw);height:var(--hph);transform-origin:0 0;will-change:transform}
+html.hp-on body{transform:scale(var(--hpk))}
+html.hp-px{image-rendering:pixelated}
+html.hp-px body{-webkit-font-smoothing:none;text-rendering:optimizeSpeed}
+.stage{position:absolute;left:50%;top:50%;height:616px;width:865px;transform-origin:50% 50%;overflow:hidden;background:#000}
+.ht-fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:99999;transition:opacity .6s}
+.ht-fps{position:fixed;left:8px;top:6px;z-index:99998;font:12px "Courier New",monospace;color:#7CFF7C;text-shadow:0 0 3px #000,0 0 3px #000;pointer-events:none}
