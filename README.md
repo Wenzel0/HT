@@ -5,7 +5,7 @@ A horror game about watching a room through the night. Spot what has changed, de
 This is an early prototype. Expect bugs, unfinished parts and changes between updates.
 
 ## Install
-Download Hunted Threshold Mobile here: [https://github.com/Wenzel0/HT/releases/download/v0.1-prototype1/HUNTED.THRESHOLD.v2.5.apk](https://github.com/Wenzel0/HT/releases)
+Download Hunted Threshold Mobile here: https://github.com/Wenzel0/HT/releases/download/v0.1-prototype1/HUNTED.THRESHOLD.v2.5.apk
 1. Install the **HUNTED** APK on your Android phone. If Android asks, allow installs from that source.
 2. Open the app on Wi-Fi or mobile data and tap **Download Game**.
 3. Wait for the download to finish. The game starts by itself.
