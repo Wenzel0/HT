@@ -67,7 +67,7 @@ function openSettings(inGame, only) {
     if (!raw().gyro || raw().gyro === 'off') return;
     choose(sel('gyroInput', 'Input type', [['digital', 'Digital / Threshold'], ['analog', 'Analog / Linear']], 'digital'), () => show(name));
     choose(sel('gyroInvert', 'Invert direction', onoff, false), () => show(name)); slider('gyroSens', 'Tilt sensitivity', 1, 10, 5);
-    const test = document.createElement('div'), view = document.createElement('img'), centre = document.createElement('button'); test.id = 'gtest'; view.src = 'Assets/Menu/Bg.png'; test.appendChild(view);
+    const test = document.createElement('div'), view = document.createElement('img'), centre = document.createElement('button'); test.id = 'gtest'; view.src = 'Assets/Game/None.png'; test.appendChild(view);
     centre.textContent = 'Recentre'; centre.onclick = () => { aim = 0; }; body.append(test, centre);
     let x = 50; timer = setInterval(() => { const v = gyroValue(); x = raw().gyroInput === 'analog' ? (v + 1) * 50 : Math.max(0, Math.min(100, x + v * 3)); view.style.transform = 'translateX(' + (-x / 100 * (view.offsetWidth - test.clientWidth)) + 'px)'; }, 30); };
   for (const name in tabs) { if (only && name !== only) continue; const b = document.createElement('button'); b.textContent = name; b.onclick = () => show(name); head.appendChild(b); }
@@ -75,16 +75,15 @@ function openSettings(inGame, only) {
   document.body.appendChild(box); show(only || 'Display');
 }
 const setCss = '#mset{position:fixed;inset:0;z-index:999;background:rgba(5,3,3,.96);color:#e8e2d0;font:16px "Courier New",monospace;overflow:auto;text-align:center;padding:12px;touch-action:pan-y}#mset button{font:15px "Courier New",monospace;color:#e8e2d0;background:#150809;border:1px solid #000;padding:6px 12px;margin:3px}#mset button.on{background:#6b0d12}#mset label{display:flex;justify-content:space-between;align-items:center;max-width:560px;margin:7px auto}#mset select{font:15px "Courier New",monospace;background:#111;color:#eee;padding:8px}#gtest{width:300px;height:150px;margin:10px auto;overflow:hidden;border:2px solid #6b0d12}#gtest img{height:100%;min-width:160%;object-fit:cover;display:block}';
-const spin = document.createElement('img'), born = Date.now(); spin.style.cssText = 'position:fixed;right:10px;bottom:10px;width:5px;height:5px;z-index:2147483647;pointer-events:none';
-spin.src = 'icons/Start.gif?' + born; document.documentElement.appendChild(spin); let ready = false;
-setTimeout(() => { if (!ready) spin.src = 'icons/Loading.gif'; }, 700);
-addEventListener('load', () => setTimeout(() => { ready = true; spin.src = 'icons/End.gif?' + born; spin.style.transition = 'opacity .4s .5s'; spin.style.opacity = 0; setTimeout(() => spin.remove(), 1000); }, Math.max(0, 700 - (Date.now() - born))));
 addEventListener('click', e => { if (/nightmare/i.test((e.target.textContent || '').slice(0, 40))) buzz(250); }, true);
 const css = t => { const s = document.createElement('style'); s.textContent = t; document.head.appendChild(s); };
 addEventListener('DOMContentLoaded', () => {
   if ('ontouchstart' in window) for (const s of document.styleSheets) try { fixHover(s.cssRules); } catch (e) {}
   if (window.HT && window.HTApp) HT.quit = () => HTApp.quit();
   css('*{-webkit-tap-highlight-color:transparent}' + setCss);
+  /* achievement popup: small, top centre, tap to dismiss */
+  css('#achBox{position:fixed!important;top:6px!important;left:50%!important;right:auto!important;bottom:auto!important;width:max-content!important;max-width:96vw!important;transform:translateX(-50%)!important;display:flex;flex-direction:column;align-items:center;z-index:2147483000!important}#achBox .ach-t{zoom:.55;pointer-events:auto!important;cursor:pointer;margin:4px 0!important;transform:translateY(-20px)!important}#achBox .ach-t.in{transform:none!important}');
+  addEventListener('click', e => { const t = e.target.closest && e.target.closest('.ach-t'); if (t) { e.stopPropagation(); t.remove(); } }, true);
   if (page === 'options.html') new MutationObserver(() => { const tab = [...document.querySelectorAll('.tab.on,.tab.active,.tab.sel')][0], pane = document.querySelector('.pane');
     if (!pane || pane.querySelector('#mfeel') || !/camera control|edged buttons/i.test(pane.textContent)) return; const b = document.createElement('button'); b.id = 'mfeel'; b.className = 'btn'; b.textContent = 'Tilt and Haptics'; b.onclick = () => openSettings(false, 'Gameplay'); pane.appendChild(b); }).observe(document.body, { childList: true, subtree: true });
   if (page === 'index.html') { const hide = () => document.querySelectorAll('body *').forEach(e => { if (!e.children.length && /^game editor$/i.test(e.textContent.trim())) (e.closest('button,a,li,.mbtn') || e).style.display = 'none'; }); hide(); new MutationObserver(hide).observe(document.body, { childList: true, subtree: true }); }
@@ -120,7 +119,7 @@ addEventListener('DOMContentLoaded', () => {
     if (live && S.gyroInput === 'analog' && stage) { HT.S.camMode = 'follow'; const r = stage.getBoundingClientRect(); fire(stage, 'mousemove', { clientX: r.left + (v + 1) / 2 * r.width, clientY: r.top }); return; }
     HT.S.camMode = S.camMode || 'edge'; const next = Math.round(v); if (next === side) return;
     if (side && zone(side)) fire(zone(side), 'mouseleave'); if (next && zone(next)) fire(zone(next), 'mouseenter'); side = next; }, 33);
-  if (window.HTFx) { const play = HTFx.playJumpscare; HTFx.playJumpscare = function () { buzz(700); return play.apply(this, arguments); }; }
+  if (window.FX) { const play = FX.playJumpscare; FX.playJumpscare = function () { buzz(700); return play.apply(this, arguments); }; }
   setTimeout(() => { menuBtn.onclick = null; }, 0);
   hold(menuBtn, 'Main Menu', () => { if (window.HF) HF.silence(); HT.stopAll(); HT.go('Index.html', 400); });
   hold(exit, 'Exit Game', () => HT.quit());
