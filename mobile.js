@@ -75,7 +75,7 @@ function openSettings(inGame, only) {
   document.body.appendChild(box); show(only || 'Display');
 }
 const setCss = '#mset{position:fixed;inset:0;z-index:999;background:rgba(5,3,3,.96);color:#e8e2d0;font:16px "Courier New",monospace;overflow:auto;text-align:center;padding:12px;touch-action:pan-y}#mset button{font:15px "Courier New",monospace;color:#e8e2d0;background:#150809;border:1px solid #000;padding:6px 12px;margin:3px}#mset button.on{background:#6b0d12}#mset label{display:flex;justify-content:space-between;align-items:center;max-width:560px;margin:7px auto}#mset select{font:15px "Courier New",monospace;background:#111;color:#eee;padding:8px}#gtest{width:300px;height:150px;margin:10px auto;overflow:hidden;border:2px solid #6b0d12}#gtest img{height:100%;min-width:160%;object-fit:cover;display:block}';
-const spin = document.createElement('img'), born = Date.now(); spin.style.cssText = 'position:fixed;right:10px;bottom:10px;width:56px;height:56px;z-index:2147483647;pointer-events:none';
+const spin = document.createElement('img'), born = Date.now(); spin.style.cssText = 'position:fixed;right:10px;bottom:10px;width:5px;height:5px;z-index:2147483647;pointer-events:none';
 spin.src = 'icons/Start.gif?' + born; document.documentElement.appendChild(spin); let ready = false;
 setTimeout(() => { if (!ready) spin.src = 'icons/Loading.gif'; }, 700);
 addEventListener('load', () => setTimeout(() => { ready = true; spin.src = 'icons/End.gif?' + born; spin.style.transition = 'opacity .4s .5s'; spin.style.opacity = 0; setTimeout(() => spin.remove(), 1000); }, Math.max(0, 700 - (Date.now() - born))));
