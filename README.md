@@ -4,6 +4,13 @@ A horror game about watching a room through the night. Spot what has changed, de
 
 This is an early prototype. Expect bugs, unfinished parts and changes between updates.
 
+## Choose your edition
+| Edition | APK size | Best for |
+|---|---|---|
+| **Bundled** | about 120 MB | Playing offline right after install |
+| **On-Demand** | about 14 MB | Small install, then about 110 MB downloaded once |
+| **LiteCloud** | about 1.4 MB | Saving storage; internet required |
+
 ## Install
 Download Hunted Threshold Mobile here:[ https://github.com/Wenzel0/HT/releases/download/v0.1-prototype1/HUNTED.THRESHOLD.v2.5.apk](https://github.com/Wenzel0/HT/releases)
 1. Install the **HUNTED** APK on your Android phone. If Android asks, allow installs from that source.
