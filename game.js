@@ -290,8 +290,8 @@ addEventListener('keydown', e => {
   else if (n === k.notebook) { if (!nbOpen && camP() > .55) ind('Look LEFT to use the notebook.', 'warn'); else toggleNotebook(); }
   else if (n === k.cassette) { if (!casOpen && camP() < .45) ind('Look RIGHT to use the cassette player.', 'warn'); else if (N.cassette && N.cassette.on) toggleCassette(); }
   else if (n === k.cassPlay) { if (casOpen) casBtn.click(); }
-  else if (nbOpen && n === k.up) { kbIdx--; kbItems().length && (kbIdx = (kbIdx + kbItems().length) % kbItems().length); kbUpdate(); HT.audio('Assets/Sound/keyp' + (1 + Math.floor(Math.random() * 9)) + '.ogg', 'sfx', { volume: .4 }); }
-  else if (nbOpen && n === k.down) { kbIdx++; kbItems().length && (kbIdx %= kbItems().length); kbUpdate(); HT.audio('Assets/Sound/keyp' + (1 + Math.floor(Math.random() * 9)) + '.ogg', 'sfx', { volume: .4 }); }
+  else if (nbOpen && n === k.up) { kbIdx--; kbItems().length && (kbIdx = (kbIdx + kbItems().length) % kbItems().length); kbUpdate(); HT.audio('Assets/Sound/keyp' + (1 + Math.floor(Math.random() * 5)) + '.ogg', 'sfx', { volume: .4 }); }
+  else if (nbOpen && n === k.down) { kbIdx++; kbItems().length && (kbIdx %= kbItems().length); kbUpdate(); HT.audio('Assets/Sound/keyp' + (1 + Math.floor(Math.random() * 5)) + '.ogg', 'sfx', { volume: .4 }); }
   else if (nbOpen && n === k.select) { const it = kbItems()[kbIdx]; if (it) it.click(); }
   else used = false;
   if (used) e.preventDefault();
@@ -379,7 +379,7 @@ applyNight(); setBattery(); updateClock(); casState(''); hintsRender();
 FX.sounds = D.fxSounds || {}; SUB.setHost($('subs'));
 if (!TEST) {
   HF.startNight(); if (scripted()) scriptStart(0); if (!scripted() || N.script.random) planNext(0);
-  music = HT.audio(N.music, 'music', { volume: 0 }); let v = 0; const iv = setInterval(() => { v += 1 / 30; if (v >= 1) { v = 1; clearInterval(iv); } HT.setVolume(music, v); }, 100);
+  music = HT.audio(N.music, 'music', { volume: 0, loop: true }); let v = 0; const iv = setInterval(() => { v += 1 / 30; if (v >= 1) { v = 1; clearInterval(iv); } HT.setVolume(music, v); }, 100);
 }
 G.running = true; requestAnimationFrame(frame);
 addEventListener('load', () => { setTimeout(() => { blind.style.opacity = 0; setTimeout(() => blind.style.display = 'none', 2600); }, TEST ? 0 : 500); post({ evt: 'ready' }); });
