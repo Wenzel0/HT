@@ -35,7 +35,7 @@
 @keyframes g1{0%,90%,100%{transform:translate(-2px,0)}92%{transform:translate(-9px,2px)}96%{transform:translate(6px,-2px)}}@keyframes g2{0%,88%,100%{transform:translate(2px,0)}90%{transform:translate(10px,-2px)}95%{transform:translate(-7px,2px)}}
 .tag{margin-top:12px;letter-spacing:.55em;font:15px "Courier New",monospace;color:#9a948a;text-indent:4px}
 .list{position:absolute;left:8%;top:42%;display:flex;flex-direction:column;gap:6px}
-.it{position:relative;font-size:27px;letter-spacing:.12em;color:#bdb6a6;cursor:pointer;padding:3px 0 3px 22px;transition:transform .18s,color .18s,text-shadow .18s;text-shadow:0 0 6px #000;width:max-content}
+.it{position:relative;font-size:35px;letter-spacing:.12em;color:#bdb6a6;cursor:pointer;padding:3px 0 3px 22px;transition:transform .18s,color .18s,text-shadow .18s;text-shadow:0 0 6px #000;width:max-content}
 .it::before{content:"";position:absolute;left:0;top:50%;width:0;height:2px;background:#b00;box-shadow:0 0 8px #f00;transition:width .18s}
 .it:hover,.it.sel{color:#fff;transform:translateX(14px);text-shadow:0 0 14px rgba(255,60,60,.8),0 0 2px #fff}.it:hover::before,.it.sel::before{width:14px}
 .it small{font:13px "Courier New",monospace;letter-spacing:.2em;color:#7d776c;margin-left:12px}
@@ -44,7 +44,7 @@
 .it.dev{font-size:16px;margin-top:10px;color:#7d776c;letter-spacing:.25em}
 .foot{position:absolute;left:14px;bottom:12px;display:flex;gap:12px;z-index:3}
 .foot a{cursor:pointer;opacity:.65;transition:.2s;color:#ccc;font:13px "Courier New",monospace;border:1px solid #555;padding:3px 7px}.foot a:hover{opacity:1}.foot img{height:26px;display:block}
-.ver{position:absolute;right:14px;bottom:12px;font:13px "Courier New",monospace;color:#fff;opacity:.45;z-index:3}
+.ver{position:absolute;right:14px;bottom:12px;font:20px "Courier New",monospace;color:#fff;opacity:.45;z-index:3}
 .stat{position:absolute;right:16px;top:12px;font:12px "Courier New",monospace;color:#8d877a;letter-spacing:.12em;text-align:right;z-index:3}
 .whisper{position:absolute;left:0;right:0;bottom:56px;text-align:center;font:italic 17px Georgia,serif;color:#a9a396;letter-spacing:.08em;opacity:0;transition:opacity 2s;text-shadow:0 0 8px #000;pointer-events:none}
 .whisper.on{opacity:.75}
