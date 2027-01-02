@@ -80,6 +80,18 @@ const css = t => { const s = document.createElement('style'); s.textContent = t;
 addEventListener('DOMContentLoaded', () => {
   if ('ontouchstart' in window) for (const s of document.styleSheets) try { fixHover(s.cssRules); } catch (e) {}
   if (window.HT && window.HTApp) HT.quit = () => HTApp.quit();
+  /* Game tab: update check and auto-update (needs app 1.1.0 or newer) */
+  if (page === 'options.html' && window.HTApp && HTApp.checkUpdate) {
+    const panel = () => { const box = document.createElement('div'); box.id = 'mset';
+      const title = document.createElement('h2'), check = document.createElement('button'), auto = document.createElement('button'), back = document.createElement('button');
+      title.textContent = 'GAME'; check.textContent = 'Check for updates'; check.onclick = () => HTApp.checkUpdate();
+      const label = () => { auto.textContent = 'Auto-update: ' + (HTApp.isAuto() ? 'On' : 'Off'); }; auto.onclick = () => { HTApp.setAuto(!HTApp.isAuto()); label(); }; label();
+      back.textContent = 'Back'; back.onclick = () => box.remove();
+      for (const e of [title, check, auto, back]) { if (e !== title) e.style.cssText = 'display:block;margin:14px auto;min-width:320px;font-size:22px;padding:14px'; box.appendChild(e); }
+      document.body.appendChild(box); };
+    const addTab = () => { const tabs = document.querySelector('.tabs'); if (!tabs || tabs.querySelector('#mgame')) return; const t = document.createElement('div'); t.id = 'mgame'; t.className = 'tab'; t.textContent = 'GAME'; t.addEventListener('click', e => { e.stopPropagation(); panel(); }); tabs.appendChild(t); };
+    addTab(); new MutationObserver(addTab).observe(document.body, { childList: true, subtree: true });
+  }
   css('*{-webkit-tap-highlight-color:transparent}' + setCss);
   /* achievement popup: small, top centre, tap to dismiss */
   css('#achBox{position:fixed!important;top:6px!important;left:50%!important;right:auto!important;bottom:auto!important;width:max-content!important;max-width:96vw!important;transform:translateX(-50%)!important;display:flex;flex-direction:column;align-items:center;z-index:2147483000!important}#achBox .ach-t{zoom:.55;pointer-events:auto!important;cursor:pointer;margin:4px 0!important;transform:translateY(-20px)!important}#achBox .ach-t.in{transform:none!important}');
