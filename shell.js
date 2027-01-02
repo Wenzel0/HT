@@ -56,3 +56,15 @@ HT.pick = a => a[Math.floor(Math.random() * a.length)];
 HT.rnd = (a, b) => a + Math.random() * (b - a);
 return HT;
 })();
+
+/* Low resolution for EVERYTHING: a mosaic filter on the whole page also catches video, canvas, animations and text, which the scaled layer leaves sharp. */
+(() => {
+  const n = Math.round(1 / HT.R);
+  if (n < 2 || HT.S.pix === 'off' || HT.q.get('pe') === '1' || /GameEditor/i.test(location.pathname)) return;
+  const add = () => {
+    const c = Math.floor(n / 2), r = Math.ceil((n - 1) / 2);
+    document.body.insertAdjacentHTML('beforeend', `<svg width="0" height="0" style="position:absolute"><filter id="ht-px" x="0" y="0" width="100%" height="100%" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood x="${c}" y="${c}" width="1" height="1"/><feComposite width="${n}" height="${n}"/><feTile result="t"/><feComposite in="SourceGraphic" in2="t" operator="in"/><feMorphology operator="dilate" radius="${r}"/></filter></svg>`);
+    document.documentElement.style.filter = 'url(#ht-px)';
+  };
+  if (document.body) add(); else document.addEventListener('DOMContentLoaded', add);
+})();

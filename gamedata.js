@@ -17,10 +17,10 @@ function defaultPages() {
   const btn = (id, label, action, o) => Object.assign({ id, label, sub: '', action, enabled: true, style: '', unlockAfter: '', hoverSound: '', clickSound: '', hoverFx: 'scramble' }, o);
   return {
     menu: {
-      logoText: 'HUNTED THRESHOLD', logoImage: 'Assets/Menu/title.png', useImage: true, tag: '', bg: 'Assets/Menu/Bg.png', music: 'Assets/Music/Menu.ogg', musicVolume: 100, version: "Wenzel's Project - 0.5v",
+      logoText: 'HUNTED THRESHOLD', logoImage: 'Assets/Menu/title.png', useImage: true, tag: '', bg: 'Assets/Menu/Bg.png', music: 'Assets/Music/Menu.ogg', musicVolume: 100, version: "Wenzel's Project - 1.0.0v",
       hoverSound: '', clickSound: 'Assets/Sound/Confirm.ogg', lockedSound: 'Assets/Sound/Denied.ogg', tint: '',
       buttons: [btn('new', 'NEW GAME', 'night:night1', { sub: 'night 1' }), btn('cont', 'CONTINUE', 'night:night2', { sub: 'night 2', unlockAfter: 'night1' }), btn('nm', 'NIGHTMARE', 'nightmare', { style: 'nm' }), btn('ach', 'ACHIEVEMENTS', 'page:Achievements.html', { sub: '{ach}' }),
-        btn('set', 'SETTINGS', 'page:Options.html'), btn('edit', 'GAME EDITOR', 'page:GameEditor.html', { style: 'dev' }), btn('quit', 'QUIT', 'quit', { style: 'dev' })],
+        btn('set', 'SETTINGS', 'page:Options.html'), btn('quit', 'QUIT', 'quit', { style: 'dev' })],
       fx: { parallax: true, breathe: true, mist: true, fog: true, staticVideo: true, flashes: true, eyes: true, blackouts: true, grain: true, scanlines: true, vignette: true, whispers: true, logoGlitch: true, logoGlow: true },
       whispers: ["It hunts you", "you are not alone", "Don't look back", "They whisper at night", "Shadows move on their own", "It sees everything", "Silence is your only friend", "The walls have eyes", "Something is smiling in the dark", "Don't let it hear you breathe", "Your reflection is wrong", "Turn around"]
     },
@@ -92,7 +92,7 @@ function merge(def, sav) {                      // saved data wins; missing piec
 let data = null;
 function load() {
   let sav = null;
-  try { sav = JSON.parse((A && A.dataJSON) || localStorage.getItem('ht_data') || 'null'); } catch (e) {}
+  try { sav = JSON.parse((A && A.dataJSON) || (() => { try { const x = new XMLHttpRequest(); x.open('GET', 'gamedata.json', false); x.send(); return x.status === 200 ? x.responseText : null; } catch (e) { return null; } })() || localStorage.getItem('ht_data') || 'null'); } catch (e) {}
   data = merge(defaults(), sav); return data;
 }
 async function save(d) {

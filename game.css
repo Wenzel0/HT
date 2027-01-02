@@ -15,20 +15,20 @@
 .nav.l{left:0}.nav.r{right:0}
 .follow .nav{display:none}
 .clock{position:absolute;top:10px;right:20px;text-align:right;color:#fff;z-index:6;pointer-events:none;text-shadow:0 0 6px #000}
-.clock #time{font-size:40px}.clock #day{font-size:20px;opacity:.7;margin-top:2px}
-.nbbtn{position:absolute;bottom:10px;left:10px;width:500px;height:50px;border:0;border-radius:10px;background:rgba(255,255,255,.1);cursor:pointer;z-index:10;transition:background .3s,height .1s}
-.nbbtn:hover{background:rgba(255,255,255,.5);height:30px}
+.clock #time{font-size:24px}.clock #day{font-size:15px;opacity:.7;margin-top:2px}
+.nbbtn{position:absolute;bottom:10px;left:10px;width:300px;height:20px;border:0;border-radius:10px;background:rgba(255,255,255,.1);cursor:pointer;z-index:10;transition:background .3s,height .1s}
+.nbbtn:hover{background:rgba(255,255,255,.5);height:19px}
 .nbbtn.low{background:rgba(255,0,0,.25)!important;animation:blk .5s infinite}
 @keyframes blk{50%{opacity:.3}}
 .notebook{position:absolute;left:50%;margin-left:-432px;bottom:-616px;width:865px;height:616px;background:no-repeat center/cover;transition:bottom .5s ease-in-out;z-index:8}
 .notebook.open{bottom:0}
-#nbText{position:absolute;top:260px;left:40px;font-size:25px;padding:10px;z-index:4;transition:opacity .3s;animation:stg .15s infinite alternate;line-height:1.5}
+#nbText{position:absolute;top:260px;left:40px;font-size:15px;padding:10px;z-index:4;transition:opacity .3s;animation:stg .15s infinite alternate;line-height:1.5}
 #nbText a{color:#fff;text-decoration:underline;cursor:pointer}
 #nbBat{position:absolute;top:276px;left:63%;transform:translate(-50%,-50%);font-size:20px;font-weight:bold;animation:stg .15s infinite alternate}
 .lowgfx #nbText,.lowgfx #nbBat{animation:none;text-shadow:0 0 8px #fff}
 @keyframes stg{0%{text-shadow:0 0 5px #fff,0 0 10px #fff}50%{text-shadow:0 0 6px #fff,0 0 12px #fff,0 0 18px #fff}100%{text-shadow:0 0 5px #fff,0 0 15px #fff}}
 @keyframes gl{0%{text-shadow:2px 2px red,-2px -2px blue}50%{text-shadow:2px -2px red,-2px 2px blue}100%{text-shadow:-2px -2px red,2px 2px blue}}
-#casBtn{position:absolute;bottom:10px;right:10px;width:230px;height:50px;border-radius:10px;background:rgba(255,255,255,.1);cursor:pointer;z-index:10}
+#casBtn{position:absolute;bottom:10px;right:10px;width:230px;height:20px;border-radius:10px;background:rgba(255,255,255,.1);cursor:pointer;z-index:10}
 #casImg{position:absolute;left:50%;margin-left:-432px;bottom:-616px;width:865px;height:616px;background:no-repeat center/cover;transition:bottom .5s ease-in-out;z-index:9}
 #casImg.open{bottom:0}
 #casClear{position:absolute;left:740px;bottom:20px;transform:translateX(-50%);width:235px;height:170px;opacity:0;border:0;cursor:pointer}

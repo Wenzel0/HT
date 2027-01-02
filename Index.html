@@ -40,7 +40,7 @@ function build() {
   $('nmTint').style.background = PM.tint ? `radial-gradient(ellipse at 40% 50%,transparent,${PM.tint})` : ''; if (PM.tint) $('nmTint').style.opacity = .6;
   if (!PE && PM.music !== curMusic) { if (music) music.pause(); curMusic = PM.music; music = PM.music ? HT.audio(PM.music, 'music', { loop: true, volume: (PM.musicVolume == null ? 100 : PM.musicVolume) / 100 }) : null; }
   const wins = (prog.night1 || 0) + (prog.night2 || 0) + (prog.nightmare || 0), unlocked2 = (prog.night1 || 0) > 0;
-  $('stat').innerHTML = '<span style="font-size:25px;color:#c9a227;letter-spacing:.3em">' + [1, 2, 3].map(n => n <= HTAch.stars() ? '\u2605' : '\u2606').join('') + '</span><br>NIGHTS SURVIVED: ' + wins + '<br>' + (prog.nightmare ? 'NIGHTMARE: CLEARED' : unlocked2 ? 'NIGHT 1: CLEARED' : '');
+  $('stat').innerHTML = '<span style="font-size:18px;color:#c9a227;letter-spacing:.3em">' + [1, 2, 3].map(n => n <= HTAch.stars() ? '\u2605' : '\u2606').join('') + '</span><br>NIGHTS SURVIVED: ' + wins + '<br>' + (prog.nightmare ? 'NIGHTMARE: CLEARED' : unlocked2 ? 'NIGHT 1: CLEARED' : '');
   const list = $('list'); list.innerHTML = ''; items = []; sel = -1;
   PM.buttons.forEach(b => {
     if (b.enabled === false && !PE) return;

@@ -242,7 +242,7 @@
    "bg": "Assets/Menu/Bg.png",
    "music": "Assets/Music/cursed.ogg",
    "musicVolume": 70,
-   "version": "Wenzel's Project - 0.5v",
+   "version": "Wenzel's Project - 1.0.0v",
    "hoverSound": "Assets/Sound/click.ogg",
    "clickSound": "Assets/Sound/keyp3.ogg",
    "lockedSound": "Assets/Sound/Denied.ogg",
@@ -321,18 +321,6 @@
      "hoverFx": "none"
     },
     {
-     "id": "edit",
-     "label": "GAME EDITOR",
-     "sub": "",
-     "action": "page:GameEditor.html",
-     "enabled": true,
-     "style": "dev",
-     "unlockAfter": "",
-     "hoverSound": "",
-     "clickSound": "",
-     "hoverFx": "none"
-    },
-    {
      "id": "quit",
      "label": "QUIT",
      "sub": "",
@@ -357,7 +345,7 @@
     "grain": true,
     "scanlines": true,
     "vignette": true,
-    "whispers": true,
+    "whispers": false,
     "logoGlitch": true,
     "logoGlow": true
    },
@@ -1355,7 +1343,7 @@
   {
    "id": "jen",
    "name": "Jen",
-   "fps": 30,
+   "fps": 50,
    "x": 0,
    "y": 0,
    "s": 1,
@@ -1458,7 +1446,14 @@
      "file": "Assets/JumpS/Jen/14.png",
      "x": -21,
      "y": 51,
-     "s": 1.082,
+     "s": 1.102,
+     "on": true
+    },
+    {
+     "file": "Assets/JumpS/Jen/14.png",
+     "x": -21,
+     "y": 51,
+     "s": 1.153,
      "on": true
     },
     {
@@ -1478,7 +1473,7 @@
    ],
    "filter": {
     "from": 1,
-    "to": 13,
+    "to": 15,
     "step": 1,
     "mode": "forward"
    },
@@ -1492,9 +1487,9 @@
    },
    "redBg": {
     "on": false,
-    "color": "#b00000",
-    "opacity": 0.55,
-    "mode": "pulse"
+    "color": "#000000",
+    "opacity": 0.85,
+    "mode": "solid"
    },
    "effects": []
   },
@@ -2105,6 +2100,12 @@
       "id": "call3"
      },
      {
+      "t": 6.7,
+      "type": "blackout",
+      "ms": 1200,
+      "flicker": true
+     },
+     {
       "t": 7.7,
       "type": "blackout",
       "ms": 100000,
@@ -2136,7 +2137,7 @@
    "loadImg": "Assets/Bgs/Load.png",
    "loadMusic": "",
    "music": "Assets/Music/RedNight/ThefinalNight.ogg",
-   "duration": 10,
+   "duration": 600,
    "hourChance": [
     0,
     0.0005,
